@@ -21,8 +21,14 @@ browser.runtime.getPlatformInfo()
   .then(({ os }) => document.body.classList.toggle("android", os === "android"))
   .catch(error => console.error("Could not read the platform:", error))
 
-byId("openManager").addEventListener("click", () => {
-  browser.runtime.openOptionsPage()
+byId("openManager").addEventListener("click", async () => {
+  try {
+    await browser.runtime.openOptionsPage()
+    // Desktop browsers close the popup by themselves; on Android it would stay in front of the settings
+    window.close()
+  } catch (error) {
+    console.error("Could not open the settings:", error)
+  }
 })
 
 // Migrate first, in case the background hasn't yet

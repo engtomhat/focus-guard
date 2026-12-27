@@ -121,14 +121,15 @@ describe('Chromium', () => {
     await options.close();
   });
 
-  it('opens the options page from the popup', async () => {
+  it('opens the options page from the popup, and closes the popup', async () => {
     const popup = await ext.context.newPage();
     await popup.goto(`${ext.origin}/popup.html`);
     const [options] = await Promise.all([ext.context.waitForEvent('page'), popup.click('#openManager')]);
     await options.waitForLoadState();
     expect(options.url()).toBe(`${ext.origin}/options.html`);
+    // On Android the popup would otherwise stay in front of the settings
+    await expect.poll(() => popup.isClosed()).toBe(true);
     await options.close();
-    await popup.close();
   });
 
 });
