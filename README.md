@@ -87,7 +87,7 @@ The background checks every page you start loading (and, when your blocklist cha
    - Select `focus-guard-<version>-firefox.zip`
 
 ### Development
-Requires Node.js 22+ (CI and releases use the version in `.nvmrc`). Built with [WXT](https://wxt.dev) and TypeScript.
+Use Node.js 24, the version in `.nvmrc` that CI and releases also use. Built with [WXT](https://wxt.dev) and TypeScript.
 
 ```bash
 git clone https://github.com/engtomhat/focus-guard.git
