@@ -10,8 +10,11 @@ export const FIREFOX_EXTENSION_UUID = '11111111-2222-4333-8444-555555555555';
 export const FIREFOX_ORIGIN = `moz-extension://${FIREFOX_EXTENSION_UUID}`;
 const ADDON_ID = 'focusguard@example.com';
 
-// The geckodriver npm package downloads and runs the matching geckodriver binary
-const geckodriverPath = resolve(import.meta.dirname, '../../../node_modules/.bin/geckodriver');
+// GitHub's runners come with a geckodriver, in the folder named by GECKOWEBDRIVER. Prefer it: the
+// geckodriver npm package looks up the latest version online at every start, and exits when that fails
+const geckodriverPath = process.env.GECKODRIVER_PATH ?? (process.env.GECKOWEBDRIVER
+  ? resolve(process.env.GECKOWEBDRIVER, 'geckodriver')
+  : resolve(import.meta.dirname, '../../../node_modules/.bin/geckodriver'));
 
 export interface FirefoxExtension {
   driver: firefox.Driver;
@@ -43,7 +46,7 @@ export async function launchFirefox(site: TestSite): Promise<FirefoxExtension> {
   }
   // --allow-system-access: Firefox 156+ refuses WebDriver navigation to moz-extension://
   // pages, so they are opened from the privileged browser context instead
-  const service = new firefox.ServiceBuilder(process.env.GECKODRIVER_PATH ?? geckodriverPath).addArguments('--allow-system-access');
+  const service = new firefox.ServiceBuilder(geckodriverPath).addArguments('--allow-system-access');
   const driver = await new Builder().forBrowser('firefox').setFirefoxOptions(options).setFirefoxService(service).build() as firefox.Driver;
 
   const openExtensionPage = async (path: string) => {
