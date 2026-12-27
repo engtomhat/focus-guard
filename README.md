@@ -14,9 +14,9 @@
 </div>
 
 <p align="center">
-  <img src="docs/images/popup.png" width="240" alt="Focus Guard popup with a list of blocked sites">
+  <img src="docs/images/popup.png" width="240" alt="Focus Guard popup with the active profile and a list of blocked sites">
   <img src="docs/images/popup-dark.png" width="240" alt="The popup in dark mode">
-  <img src="docs/images/blocked.png" width="330" alt="The page shown instead of a blocked site">
+  <img src="docs/images/blocked.png" width="240" alt="The page shown instead of a blocked site">
 </p>
 
 **Private by design:** everything stays in your browser. No accounts, no servers, no tracking. See the [privacy policy](PRIVACY.md).
@@ -65,7 +65,7 @@ graph TD
 The background checks every page you start loading (and, when your blocklist changes, the tabs already open) against the active profile, and replaces blocked sites with the blocked page. It never reads page content and never uses the network. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is organized.
 
 <p align="center">
-  <img src="docs/images/options-domains.png" width="500" alt="The settings page: the active profile and its blocked sites">
+  <img src="docs/images/options-domains.png" width="500" alt="The settings page: active profile and blocked sites">
 </p>
 
 ## Installation
