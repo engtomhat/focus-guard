@@ -54,6 +54,7 @@ describe('Firefox UI', () => {
     const copy = await ext.driver.findElement(By.id('copyUrlBtn'));
     await copy.click();
     await copy.click();
+    expect(await script(`return document.querySelector('h1').textContent`)).toBe('blocked.test is blocked');
     expect(await script(`return document.getElementById('originalUrl').textContent`)).toBe(url);
     expect(await script(`return document.getElementById('copyStatus').textContent`)).not.toBe('');
     await expect.poll(() => script(`return document.getElementById('copyStatus').textContent`), { timeout: 3000 }).toBe('');

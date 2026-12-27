@@ -2,40 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../styles/main.css">
   <title>Focus Guard - Site Blocked</title>
   <script src="./main.ts" type="module"></script>
 </head>
-<body>
-  <div class="blocked-container blocked-page">
-    <h1 class="blocked-title">Focus Protected</h1>
-    <p class="blocked-message">This site is part of your blocklist,<br>a step toward your goals</p>
-    
-    <div class="profile-badge">
-      Active Profile: <span id="profileName">Default</span>
+<body class="blocked-page">
+  <main>
+    <div class="brand">
+      <img src="/images/icon128.png" alt="" width="28" height="28">
+      <span>Focus Guard</span>
     </div>
-    
-    <div class="blocked-image">
-      <img id="blockedImage" src="/images/default-blocked.png" alt="Focus reminder">
-    </div>
-    
+
+    <img id="blockedImage" class="blocked-image" src="/images/default-blocked.png" width="600" height="400"
+      alt="Mindful moment. Redirect your energy wisely. What’s one small task you can tackle right now?">
+
+    <h1><span id="blockedSite">This site</span> is blocked</h1>
+    <p>It’s on your <span id="profileName">Default</span> list.</p>
+
     <div class="blocked-url-display">
-      <span class="url-text">Blocked URL: <span id="originalUrl"></span></span>
-      <button type="button" id="copyUrlBtn" class="copy-btn" title="Copy URL" aria-label="Copy blocked URL">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      <div class="blocked-url">
+        <div class="blocked-url-label">
+          Page you tried to open
+          <span id="copyStatus" class="copy-status" role="status"></span>
+        </div>
+        <div id="originalUrl"></div>
+      </div>
+      <button type="button" id="copyUrlBtn" class="icon-btn" title="Copy address" aria-label="Copy address">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
         </svg>
       </button>
-      <span id="copyStatus" class="copy-status" role="status"></span>
-    </div>    
-        
-    <p class="blocked-footer">To manage blocked sites, click the Focus Guard icon in your toolbar.</p>
-  </div>
-  <div class="bmc-container">
-    <a href="https://www.buymeacoffee.com/tomhat" target="_blank" rel="noopener noreferrer">
-      <img src="/images/bmc-logo.png" alt="Buy Me A Coffee">
-    </a>
-  </div>
+    </div>
+
+    <p class="blocked-footer">To change your blocked sites, open Focus Guard from your browser’s menu or toolbar.</p>
+  </main>
 </body>
 </html>

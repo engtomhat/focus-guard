@@ -46,6 +46,25 @@ describe('Chromium UI', () => {
     await page.close();
   });
 
+  it('blocked page: names the site and profile, and fits a phone even with a very long address', async () => {
+    const page = await ext.context.newPage();
+    await page.setViewportSize({ width: 360, height: 640 });
+    const host = `${'a-very-long-subdomain-name'.repeat(2)}.blocked.test`;
+    await page.goto(`${ext.origin}/blocked.html?url=${encodeURIComponent(`https://${host}/${'path/'.repeat(40)}`)}&profile=Work`);
+    expect(await page.textContent('h1')).toBe(`${host} is blocked`);
+    expect(await page.textContent('#profileName')).toBe('Work');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    expect((await page.locator('#copyUrlBtn').boundingBox())?.width).toBe(48);
+    // The heading leaves out "www."; the address below it is always complete
+    await page.goto(`${ext.origin}/blocked.html?url=${encodeURIComponent('https://www.blocked.test/')}&profile=Work`);
+    expect(await page.textContent('h1')).toBe('blocked.test is blocked');
+    expect(await page.textContent('#originalUrl')).toBe('https://www.blocked.test/');
+    // Without a readable address the heading still makes sense
+    await page.goto(`${ext.origin}/blocked.html`);
+    expect(await page.textContent('h1')).toBe('This site is blocked');
+    await page.close();
+  });
+
   it('options: tabs work with the keyboard and show the right panel', async () => {
     const page = await openOptions();
     await page.focus('#tab-domains');
