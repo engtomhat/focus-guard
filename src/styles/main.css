@@ -827,57 +827,51 @@ button:active {
   line-height: 1;
 }
 
-/* The select fills the whole box, so a tap anywhere on it opens the list */
+/* Same badge as on the blocked page. The real select lies invisibly on top of it, so the badge
+   is only as wide as the current name and a tap anywhere on it opens the browser's own list */
 .profile-picker {
   position: relative;
-  border-radius: 16px;
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 7px 16px 7px 22px;
+  border-radius: 24px;
   background: var(--accent);
   color: var(--on-accent);
+  line-height: 22px;
+  text-align: center;
 }
 
-.profile-picker label {
-  position: absolute;
-  top: 10px;
-  left: 16px;
-  font-size: 14px;
-  line-height: 20px;
-  pointer-events: none;
+.profile-picker:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.profile-picker span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-picker strong {
+  font-weight: 700;
+}
+
+.profile-picker svg {
+  flex-shrink: 0;
 }
 
 .profile-picker select {
-  display: block;
-  width: 100%;
-  height: 68px;
-  padding: 28px 48px 8px 16px;
-  border: 0;
-  border-radius: 16px;
-  appearance: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 18px;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-
-.profile-picker option {
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 400;
-}
-
-.profile-picker::after {
-  content: "";
   position: absolute;
-  top: 26px;
-  right: 22px;
-  width: 10px;
-  height: 10px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /* Size of the options in the list */
+  font: inherit;
+  cursor: pointer;
 }
 
 .sites-header {

@@ -215,6 +215,10 @@ describe('Chromium UI', () => {
     const popup = await ext.context.newPage();
     await popup.goto(`${ext.origin}/popup.html`);
     await expect.poll(() => popup.isVisible('#profileSelectorContainer')).toBe(true);
+    // The badge names the active profile and follows the selector
+    expect(await popup.textContent('#profileName')).toBe('Default');
+    await popup.selectOption('#profileSelector', 'work');
+    await expect.poll(() => popup.textContent('#profileName')).toBe('Work');
     await ext.seed({ default: { name: 'Default', domains: [] } }, 'default');
     await expect.poll(() => popup.isVisible('#profileSelectorContainer')).toBe(false);
     expect(await popup.textContent('#domainList')).toContain('No sites blocked yet');
