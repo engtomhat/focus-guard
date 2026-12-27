@@ -598,7 +598,7 @@ button:active {
   flex: 1;
 }
 
-/* Blocked page: a centered card, with the name above it and the coffee link below */
+/* Blocked page: a centered card, with the name on its top edge and the coffee link below */
 .blocked-page {
   display: flex;
   flex-direction: column;
@@ -614,10 +614,18 @@ button:active {
   text-align: center;
 }
 
+/* Icon and name in a pill, centered on the top border of the card it starts */
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  height: 52px;
+  margin-top: -27px;
+  padding: 0 22px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  font-size: 17px;
   font-weight: 500;
 }
 
@@ -628,7 +636,9 @@ button:active {
   gap: 20px;
   width: 100%;
   max-width: 560px;
-  padding: 24px 20px;
+  /* Room for the half of the .brand pill that sticks out */
+  margin-top: 27px;
+  padding: 0 20px 24px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--surface);
@@ -751,7 +761,7 @@ button:active {
 
 @media (min-width: 600px) {
   .card {
-    padding: 32px;
+    padding: 0 32px 32px;
   }
 
   .blocked-page h1 {
