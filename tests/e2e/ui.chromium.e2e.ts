@@ -59,6 +59,9 @@ describe('Chromium UI', () => {
     await page.goto(`${ext.origin}/blocked.html?url=${encodeURIComponent('https://www.blocked.test/')}&profile=Work`);
     expect(await page.textContent('h1')).toBe('blocked.test is blocked');
     expect(await page.textContent('#originalUrl')).toBe('https://www.blocked.test/');
+    // ...unless "www" is the site's own name
+    await page.goto(`${ext.origin}/blocked.html?url=${encodeURIComponent('https://www.test/')}&profile=Work`);
+    expect(await page.textContent('h1')).toBe('www.test is blocked');
     // Without a readable address the heading still makes sense
     await page.goto(`${ext.origin}/blocked.html`);
     expect(await page.textContent('h1')).toBe('This site is blocked');

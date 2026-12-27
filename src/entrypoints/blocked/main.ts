@@ -8,7 +8,7 @@ const FEEDBACK_MS = 1500
 /** The site to name in the heading (the full address is shown below it), or null if it can't be read */
 function siteName(url: string): string | null {
   try {
-    return new URL(url).hostname.replace(/^www\./, "") || null
+    return new URL(url).hostname.replace(/^www\.(?=.+\.)/, "") || null
   } catch {
     return null
   }
