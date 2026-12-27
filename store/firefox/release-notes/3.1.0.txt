@@ -1,0 +1,10 @@
+Focus Guard now works in Firefox for Android (version 142 or later), with the same features as on desktop.
+
+New
+• A new look for the blocked page, popup and settings that fits phones as well as desktops, including with large text
+• The active profile is easy to spot everywhere
+• "Open Full Manager" is now called "Settings and profiles"
+
+Fixed
+• Long addresses no longer push the remove button out of view
+• The default picture on the blocked page is sharper

@@ -1,0 +1,13 @@
+The source code is in focus-guard-{version}-sources.zip. The build creates an exact copy of the submitted add-on.
+
+Build steps (tested on Linux with Node.js 24 and npm 11):
+1. Unzip the source package and open a terminal in that folder
+2. npm ci
+3. npx wxt build -b firefox
+The result is in .output/firefox-mv3
+
+The add-on runs on Firefox for desktop and Firefox for Android. It makes no network requests and collects no data.
+
+To test: open the popup, add example.com, then visit https://example.com. The blocked page appears instead. No account is needed.
+
+Source repository: https://github.com/engtomhat/focus-guard (tag v{version})
