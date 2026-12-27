@@ -82,6 +82,7 @@ button:active {
   background: var(--surface);
   font-size: 17px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .card {
@@ -242,6 +243,10 @@ button:active {
 .field-label {
   color: var(--muted);
   font-size: 14px;
+}
+
+.site-count {
+  white-space: nowrap;
 }
 
 .field {
@@ -520,7 +525,6 @@ button:active {
    because not every phone reports itself as a touch device to media queries */
 .popup-page.android {
   width: auto;
-  min-width: 300px;
 }
 
 /* No name to carry here, so the profile and the sites stand on their own */
@@ -625,12 +629,14 @@ button:active {
 
 .button-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 12px;
 }
 
 .button-row .outline-btn {
-  flex: 1;
+  /* Side by side, or below each other when the labels would have to break */
+  flex: 1 1 110px;
   padding: 8px;
   border-color: var(--field-line);
 }
@@ -643,4 +649,22 @@ button:active {
 
 .status-message.error {
   color: var(--error);
+}
+
+/* Phones with the text size at its largest: the page is only about 205px wide */
+@media (max-width: 250px) {
+  .blocked-page,
+  .settings-page,
+  .popup-page.android main {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .tabs {
+    padding: 0 4px;
+  }
+
+  .tab-btn {
+    padding: 4px 2px;
+  }
 }
