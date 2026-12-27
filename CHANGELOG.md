@@ -3,20 +3,16 @@
 All notable changes to this project will be documented in this file.
 ## [3.1.0](https://github.com/engtomhat/focus-guard/compare/v3.0.2...v3.1.0) (2026-12-27)
 
-
 ### Features
 
-* a clearer blocked page that fits phones ([#82](https://github.com/engtomhat/focus-guard/issues/82)) ([db38de8](https://github.com/engtomhat/focus-guard/commit/db38de8884d8c741666e72fac69ef11e4fd57195))
-* a clearer popup that fits phones ([#85](https://github.com/engtomhat/focus-guard/issues/85)) ([c38b824](https://github.com/engtomhat/focus-guard/commit/c38b82452224fc0c2dc3dbd9e2c6c63c6de18242))
-* a clearer settings page that fits phones ([#87](https://github.com/engtomhat/focus-guard/issues/87)) ([d9de5b5](https://github.com/engtomhat/focus-guard/commit/d9de5b53f771dce6eed46c7daf7887fd8613fcea))
-* support Firefox for Android ([#91](https://github.com/engtomhat/focus-guard/issues/91)) ([2d0e189](https://github.com/engtomhat/focus-guard/commit/2d0e189e19ed89adee58b1378857ed92fb0cdc9f))
-
+* **Focus Guard now works in Firefox for Android** (version 142 or later), with the same features as on desktop ([#91](https://github.com/engtomhat/focus-guard/pull/91), [#88](https://github.com/engtomhat/focus-guard/pull/88))
+* **A new look for the blocked page, popup and settings**, made to fit phones as well as desktops, including with large text. The active profile now stands out on all three ([#82](https://github.com/engtomhat/focus-guard/pull/82), [#85](https://github.com/engtomhat/focus-guard/pull/85), [#87](https://github.com/engtomhat/focus-guard/pull/87), [#92](https://github.com/engtomhat/focus-guard/pull/92))
+* **Clearer names:** "Open Full Manager" is now "Settings and profiles", and the settings page speaks of sites and pictures instead of domains and images ([#85](https://github.com/engtomhat/focus-guard/pull/85), [#87](https://github.com/engtomhat/focus-guard/pull/87))
 
 ### Bug Fixes
 
-* a sharper default picture on the blocked page ([#90](https://github.com/engtomhat/focus-guard/issues/90)) ([1404534](https://github.com/engtomhat/focus-guard/commit/1404534480e491ee33fd7536560daa17bd30cf68))
-* close the popup after opening the settings ([#88](https://github.com/engtomhat/focus-guard/issues/88)) ([94bd609](https://github.com/engtomhat/focus-guard/commit/94bd609c32f736296e49ab06995e9320edd78c4e))
-* fit the pages on phones with large text ([#92](https://github.com/engtomhat/focus-guard/issues/92)) ([c7a852b](https://github.com/engtomhat/focus-guard/commit/c7a852bcedc572178c479c5d4c3059b665a0a173))
+* **Long addresses no longer push the remove button out of view**; they wrap onto the next line ([#85](https://github.com/engtomhat/focus-guard/pull/85), [#87](https://github.com/engtomhat/focus-guard/pull/87))
+* **The default picture on the blocked page is sharper** ([#90](https://github.com/engtomhat/focus-guard/pull/90))
 
 ## [3.0.2](https://github.com/engtomhat/focus-guard/compare/v3.0.1...v3.0.2) (2026-12-27)
 
