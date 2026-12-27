@@ -25,7 +25,7 @@
     "@types/selenium-webdriver": "^4.35.7",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
-    "geckodriver": "^7.0.0",
+    "geckodriver": "^8.0.0",
     "globals": "^17.15.1",
     "playwright": "^1.66.1",
     "selenium-webdriver": "^4.55.0",
