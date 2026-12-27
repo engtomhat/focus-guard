@@ -25,6 +25,7 @@
   --muted: #566368;
   --line: #dee4e6;
   --accent: #1f6a85;
+  --on-accent: #fff;
   --tint: #e6f0f3;
   --error: #b3261e;
 }
@@ -48,6 +49,7 @@
     --muted: #a0adb2;
     --line: #2b3437;
     --accent: #86c6db;
+    --on-accent: #0b2129;
     --tint: #1e2f36;
     --error: #f2b8b5;
   }
@@ -596,21 +598,20 @@ button:active {
   flex: 1;
 }
 
-/* Blocked page */
+/* Blocked page: a centered card, with the name above it and the coffee link below */
 .blocked-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 16px;
   background-color: var(--page);
   color: var(--ink);
   font-size: 16px;
-}
-
-.blocked-page main {
-  display: flex;
-  flex-direction: column;
-  max-width: 528px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0 auto;
-  padding: 20px 24px 24px;
+  text-align: center;
 }
 
 .brand {
@@ -620,44 +621,64 @@ button:active {
   font-weight: 500;
 }
 
-/* Any shape of custom image is shown whole, and never pushes the message off a phone screen */
-.blocked-image {
-  display: block;
-  align-self: flex-start;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 50vh;
-  margin-top: 20px;
-  border-radius: 16px;
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 560px;
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
 }
 
 .blocked-page h1 {
-  margin: 28px 0 0;
+  margin: 0;
   color: var(--ink);
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 500;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
-.blocked-page p {
-  margin: 8px 0 0;
-  color: var(--muted);
+.blocked-page .profile-badge {
+  max-width: 100%;
+  margin: -4px 0 0;
+  padding: 8px 20px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
   overflow-wrap: anywhere;
 }
 
+.profile-badge strong {
+  font-weight: 700;
+}
+
+/* Any shape of custom image is shown whole */
+.blocked-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 50vh;
+  border-radius: 14px;
+}
+
 .blocked-url-display {
-  margin-top: 28px;
+  width: 100%;
 }
 
 .blocked-url-label {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 12px;
   color: var(--muted);
   font-size: 14px;
+}
+
+/* "Link copied!" takes the label's place for a moment, so nothing moves */
+.blocked-url-label:has(.copy-status:not(:empty)) .label {
+  display: none;
 }
 
 .code-block {
@@ -677,6 +698,7 @@ button:active {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
   font-size: 14px;
   line-height: 22px;
+  text-align: left;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -711,29 +733,29 @@ button:active {
 }
 
 .blocked-page .blocked-footer {
-  margin-top: auto;
-  padding-top: 32px;
+  margin: 0;
+  color: var(--muted);
   font-size: 14px;
+  text-wrap: balance;
 }
 
-/* Phone held sideways: leave room for the message under the picture */
-@media (max-height: 480px) {
-  .blocked-image {
-    max-height: 35vh;
-  }
+.blocked-page .bmc-container {
+  margin: 0;
+  padding: 0;
+}
+
+.blocked-page .bmc-container a,
+.blocked-page .bmc-container img {
+  display: block;
 }
 
 @media (min-width: 600px) {
-  .blocked-page main {
-    justify-content: center;
+  .card {
+    padding: 32px;
   }
 
   .blocked-page h1 {
-    font-size: 34px;
-  }
-
-  .blocked-page .blocked-footer {
-    margin-top: 0;
+    font-size: 32px;
   }
 }
 
