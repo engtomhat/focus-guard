@@ -163,12 +163,30 @@ describe('Chromium UI', () => {
     await expect.poll(() => page.textContent('#profileName')).toBe('W'.repeat(40));
     expect(await page.textContent('#deleteProfile')).toBe(`Delete ${'W'.repeat(40)} profile`);
     expect(await page.isDisabled('#deleteProfile')).toBe(false);
-    for (const profile of ['work', 'default']) {
-      await page.selectOption('#profileSelector', profile);
-      for (const tab of ['#tab-domains', '#tab-appearance', '#tab-settings']) {
-        await page.click(tab);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${profile} ${tab}`).toBeLessThanOrEqual(320);
+    // 270 and 205: an ordinary phone with the text size at 1.5x and 2x
+    for (const width of [320, 270, 205]) {
+      await page.setViewportSize({ width, height: 640 });
+      for (const profile of ['work', 'default']) {
+        await page.selectOption('#profileSelector', profile);
+        for (const tab of ['#tab-domains', '#tab-appearance', '#tab-settings']) {
+          await page.click(tab);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width} ${profile} ${tab}`).toBeLessThanOrEqual(width);
+        }
       }
+    }
+    await page.close();
+  });
+
+  it('popup and blocked page: fit an Android phone with large text', async () => {
+    const page = await ext.context.newPage();
+    for (const width of [270, 205]) {
+      await page.setViewportSize({ width, height: 560 });
+      await page.goto(`${ext.origin}/popup.html`);
+      await page.evaluate(() => document.body.classList.add('android'));
+      await expect.poll(() => page.isVisible('#profileSelectorContainer')).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `popup ${width}`).toBeLessThanOrEqual(width);
+      await page.goto(`${ext.origin}/blocked.html?url=${encodeURIComponent('https://blocked.test/')}&profile=Work`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `blocked ${width}`).toBeLessThanOrEqual(width);
     }
     await page.close();
   });
