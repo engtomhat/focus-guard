@@ -12,6 +12,14 @@ const navigate = (url: string, extra: Partial<NavigationDetails> = {}) =>
     documentLifecycle: 'active', frameType: 'outermost_frame', ...extra,
   } as NavigationDetails);
 
+/** The page that actually loads; its address differs from navigate()'s after a server redirect */
+const commit = (url: string, transitionQualifiers: string[], extra: Partial<NavigationDetails> = {}) =>
+  fakeBrowser.webNavigation.onCommitted.trigger({
+    url, tabId: 7, frameId: 0, parentFrameId: -1, processId: 0, timeStamp: Date.now(),
+    documentLifecycle: 'active', frameType: 'outermost_frame', transitionType: 'link',
+    transitionQualifiers, ...extra,
+  } as unknown as Parameters<typeof fakeBrowser.webNavigation.onCommitted.trigger>[0]);
+
 const blockedUrl = (url: string, profile: string) =>
   fakeBrowser.runtime.getURL(`/blocked.html?url=${encodeURIComponent(url)}&profile=${profile}`);
 
@@ -29,6 +37,7 @@ function resetBrowser() {
   fakeBrowser.reset();
   for (const event of [
     fakeBrowser.webNavigation.onBeforeNavigate,
+    fakeBrowser.webNavigation.onCommitted,
     fakeBrowser.runtime.onInstalled,
     fakeBrowser.runtime.onStartup,
     fakeBrowser.storage.onChanged,
@@ -49,9 +58,14 @@ beforeEach(async () => {
 describe('navigation blocking', () => {
   it('only listens to http(s) navigations', () => {
     resetBrowser();
-    const addListener = vi.spyOn(fakeBrowser.webNavigation.onBeforeNavigate, 'addListener');
+    const listeners = [
+      vi.spyOn(fakeBrowser.webNavigation.onBeforeNavigate, 'addListener'),
+      vi.spyOn(fakeBrowser.webNavigation.onCommitted, 'addListener'),
+    ];
     background.main();
-    expect(addListener).toHaveBeenCalledWith(expect.any(Function), { url: [{ schemes: ['http', 'https'] }] });
+    for (const addListener of listeners) {
+      expect(addListener).toHaveBeenCalledWith(expect.any(Function), { url: [{ schemes: ['http', 'https'] }] });
+    }
   });
 
   it('redirects a blocked top-level navigation to the blocked page', async () => {
@@ -61,7 +75,23 @@ describe('navigation blocking', () => {
     expect(tabsUpdate).toHaveBeenCalledWith(7, { url: blockedUrl(url, 'Default') });
   });
 
+  it('blocks the final address when a link redirects to a blocked site', async () => {
+    await navigate('https://short.test/abc');
+    expect(tabsUpdate).not.toHaveBeenCalled();
+    await commit('https://example.com/page', ['server_redirect']);
+    expect(tabsUpdate).toHaveBeenCalledTimes(1);
+    expect(tabsUpdate).toHaveBeenCalledWith(7, { url: blockedUrl('https://example.com/page', 'Default') });
+  });
+
+  it('blocks a page only once when there was no redirect', async () => {
+    await navigate('https://example.com/');
+    await commit('https://example.com/', []);
+    expect(tabsUpdate).toHaveBeenCalledTimes(1);
+  });
+
   it('ignores iframes and unblocked domains', async () => {
+    await commit('https://example.com/embed', ['server_redirect'], { frameId: 3, parentFrameId: 0 });
+    await commit('https://notexample.com/', ['server_redirect']);
     await navigate('https://example.com/embed', { frameId: 3, parentFrameId: 0 });
     await navigate('https://notexample.com/');
     expect(tabsUpdate).not.toHaveBeenCalled();
