@@ -15,6 +15,9 @@ import { showInputError, userMessage } from "./dom"
 
 export interface ProfileViewElements {
   selector: HTMLSelectElement
+  /** The active profile's name, on the badge the selector lies on */
+  profileName: HTMLElement
+  siteCount: HTMLElement
   /** Hidden when there is only one profile (if hideSelectorWhenSingle) */
   selectorContainer?: HTMLElement
   domainList: HTMLElement
@@ -43,11 +46,12 @@ export function createProfileView(
   elements: ProfileViewElements,
   options: { hideSelectorWhenSingle?: boolean; onRender?: (state: ProfileViewState) => void } = {},
 ) {
-  const { selector, selectorContainer, domainList, domainInput, addButton } = elements
+  const { selector, selectorContainer, profileName, siteCount, domainList, domainInput, addButton } = elements
   const state: ProfileViewState = { profiles: {}, activeProfileId: DEFAULT_PROFILE_ID }
 
   function renderSelector() {
     const entries = Object.entries(state.profiles)
+    profileName.textContent = state.profiles[state.activeProfileId]?.name ?? ""
     if (selectorContainer) {
       selectorContainer.hidden = Boolean(options.hideSelectorWhenSingle) && entries.length <= 1
     }
@@ -62,6 +66,7 @@ export function createProfileView(
 
   function renderDomains() {
     const domains = state.profiles[state.activeProfileId]?.domains ?? []
+    siteCount.textContent = domains.length === 0 ? "" : `${domains.length} ${domains.length === 1 ? "site" : "sites"}`
     const removeButtons = () => [...domainList.querySelectorAll<HTMLElement>(".remove-btn")]
     // Rebuilding the list drops keyboard focus; put it back on the button in the same place
     const focused = removeButtons().findIndex(button => button === document.activeElement)

@@ -3,25 +3,17 @@ import { migrate } from "@/lib/migration"
 import { byId } from "@/lib/ui/dom"
 import { createProfileView } from "@/lib/ui/profile-view"
 
-const profileName = byId("profileName")
-const siteCount = byId("siteCount")
-
 const view = createProfileView(
   {
     selector: byId<HTMLSelectElement>("profileSelector"),
     selectorContainer: byId("profileSelectorContainer"),
+    profileName: byId("profileName"),
+    siteCount: byId("siteCount"),
     domainList: byId("domainList"),
     domainInput: byId<HTMLInputElement>("domainInput"),
     addButton: byId("addDomain"),
   },
-  {
-    hideSelectorWhenSingle: true,
-    onRender: ({ profiles, activeProfileId }) => {
-      profileName.textContent = profiles[activeProfileId]?.name ?? ""
-      const count = profiles[activeProfileId]?.domains.length ?? 0
-      siteCount.textContent = count === 0 ? "" : `${count} ${count === 1 ? "site" : "sites"}`
-    },
-  },
+  { hideSelectorWhenSingle: true },
 )
 
 // The popup fills the screen on Android; the styles for that hang on this class

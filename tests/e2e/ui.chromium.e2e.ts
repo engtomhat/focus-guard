@@ -89,7 +89,7 @@ describe('Chromium UI', () => {
   it('options: a large transparent image is kept as PNG within the size limits', async () => {
     const page = await openOptions();
     await page.evaluate(chooseGeneratedImage, { inputId: 'imageUpload', width: 3000, height: 2000, transparent: true });
-    await expect.poll(() => page.textContent('#imageStatus'), { timeout: 15000 }).toBe('Image saved');
+    await expect.poll(() => page.textContent('#imageStatus'), { timeout: 15000 }).toBe('Picture saved');
     const image = await page.evaluate(storedImageInfo);
     expect(image?.type).toBe('image/png');
     expect(Math.max(image!.width, image!.height)).toBeLessThanOrEqual(1920);
@@ -100,7 +100,7 @@ describe('Chromium UI', () => {
   it('options: a large photo is scaled to 1920px, stored as JPEG and previewed', async () => {
     const page = await openOptions();
     await page.evaluate(chooseGeneratedImage, { inputId: 'imageUpload', width: 4000, height: 3000, transparent: false });
-    await expect.poll(() => page.textContent('#imageStatus'), { timeout: 15000 }).toBe('Image saved');
+    await expect.poll(() => page.textContent('#imageStatus'), { timeout: 15000 }).toBe('Picture saved');
     expect(await page.evaluate(storedImageInfo)).toMatchObject({ type: 'image/jpeg', width: 1920, height: 1440 });
     expect(await page.getAttribute('#imagePreview', 'src')).toMatch(/^data:image\/jpeg/);
     await page.close();
@@ -119,7 +119,7 @@ describe('Chromium UI', () => {
     page.once('dialog', dialog => dialog.accept());
     await page.evaluate(chooseTextFile, { inputId: 'importFile', name: 'backup.json', type: 'application/json', content: BACKUP_FILE });
     await expect.poll(() => page.textContent('#backupStatus'))
-      .toBe('Imported 1 new profile and 3 new domains (skipped 1 invalid entry)');
+      .toBe('Imported 1 new profile and 3 new sites (skipped 1 invalid entry)');
     expect(await page.evaluate(profilesByName)).toEqual({ Default: ['blocked.test', 'a.test', 'b.test'], Work: ['other.test'], Evening: ['tv.test'] });
     expect(await page.$$eval('#profileSelector option', options => options.map(o => o.textContent))).toContain('Evening');
     await page.close();
@@ -151,6 +151,28 @@ describe('Chromium UI', () => {
     await page.close();
   });
 
+  it('options: the badge and the delete button follow the active profile, and everything fits a small phone', async () => {
+    const long = `${'a'.repeat(60)}.${'b'.repeat(60)}.test`;
+    await ext.seed({ default: { name: 'Default', domains: [long] }, work: { name: 'W'.repeat(40), domains: [] } }, 'default');
+    const page = await openOptions();
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expect.poll(() => page.textContent('#profileName')).toBe('Default');
+    expect(await page.textContent('#siteCount')).toBe('1 site');
+    expect(await page.isDisabled('#deleteProfile')).toBe(true);
+    await page.selectOption('#profileSelector', 'work');
+    await expect.poll(() => page.textContent('#profileName')).toBe('W'.repeat(40));
+    expect(await page.textContent('#deleteProfile')).toBe(`Delete ${'W'.repeat(40)} profile`);
+    expect(await page.isDisabled('#deleteProfile')).toBe(false);
+    for (const profile of ['work', 'default']) {
+      await page.selectOption('#profileSelector', profile);
+      for (const tab of ['#tab-domains', '#tab-appearance', '#tab-settings']) {
+        await page.click(tab);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${profile} ${tab}`).toBeLessThanOrEqual(320);
+      }
+    }
+    await page.close();
+  });
+
   it('options: a duplicate profile name is explained under the field', async () => {
     const page = await openOptions();
     await page.click('#tab-settings');
@@ -164,9 +186,9 @@ describe('Chromium UI', () => {
   it('follows the system dark mode setting', async () => {
     const page = await openOptions();
     await page.emulateMedia({ colorScheme: 'dark' });
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 18, 18)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(20, 25, 27)');
     await page.emulateMedia({ colorScheme: 'light' });
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(249, 249, 249)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 251, 251)');
     await page.close();
   });
 

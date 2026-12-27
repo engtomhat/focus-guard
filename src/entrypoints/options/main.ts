@@ -28,6 +28,8 @@ const backupStatus = byId("backupStatus")
 const view = createProfileView(
   {
     selector: byId<HTMLSelectElement>("profileSelector"),
+    profileName: byId("profileName"),
+    siteCount: byId("siteCount"),
     domainList: byId("domainList"),
     domainInput: byId<HTMLInputElement>("domainInput"),
     addButton: byId("addDomain"),
@@ -38,7 +40,7 @@ const view = createProfileView(
 // The Default profile and the last remaining profile can't be deleted
 function updateDeleteButton({ profiles, activeProfileId }: ProfileViewState) {
   deleteProfileBtn.disabled = activeProfileId === DEFAULT_PROFILE_ID || Object.keys(profiles).length <= 1
-  deleteProfileBtn.classList.toggle("disabled", deleteProfileBtn.disabled)
+  deleteProfileBtn.textContent = `Delete ${profiles[activeProfileId]?.name ?? "this"} profile`
 }
 
 const count = (n: number, singular: string, plural = `${singular}s`) => `${n} ${n === 1 ? singular : plural}`
@@ -68,7 +70,7 @@ async function createProfile() {
 async function deleteProfile() {
   const { profiles, activeProfileId } = view.state
   const name = profiles[activeProfileId]?.name ?? activeProfileId
-  if (deleteProfileBtn.disabled || !confirm(`Delete profile "${name}" and its blocked domains?`)) {
+  if (deleteProfileBtn.disabled || !confirm(`Delete profile "${name}" and its blocked sites?`)) {
     return
   }
   try {
@@ -82,7 +84,7 @@ async function deleteProfile() {
 }
 
 async function resetSettings() {
-  if (!confirm("Reset all settings? This deletes all profiles and blocked domains and restores the default image.")) {
+  if (!confirm("Reset all settings? This deletes all profiles and blocked sites and restores the default picture.")) {
     return
   }
   try {
@@ -116,11 +118,11 @@ imageUpload.addEventListener("change", async () => {
   if (!file) {
     return
   }
-  setStatus(imageStatus, "Processing image…")
+  setStatus(imageStatus, "Processing picture…")
   try {
     await saveImage(await prepareImage(file))
     await showImage()
-    setStatus(imageStatus, "Image saved")
+    setStatus(imageStatus, "Picture saved")
   } catch (error) {
     console.error("Failed to process image:", error)
     setStatus(imageStatus, userMessage(error), true)
@@ -131,7 +133,7 @@ byId("resetImage").addEventListener("click", async () => {
   try {
     await resetImage()
     await showImage()
-    setStatus(imageStatus, "Default image restored")
+    setStatus(imageStatus, "Default picture restored")
   } catch (error) {
     console.error("Failed to reset image:", error)
     setStatus(imageStatus, userMessage(error), true)
@@ -150,7 +152,7 @@ byId("exportBackup").addEventListener("click", async () => {
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     const domains = Object.values(backup.profiles).reduce((sum, profile) => sum + profile.domains.length, 0)
-    setStatus(backupStatus, `Exported ${count(Object.keys(backup.profiles).length, "profile")} with ${count(domains, "domain")}`)
+    setStatus(backupStatus, `Exported ${count(Object.keys(backup.profiles).length, "profile")} with ${count(domains, "site")}`)
   } catch (error) {
     console.error("Export failed:", error)
     setStatus(backupStatus, userMessage(error), true)
@@ -175,13 +177,13 @@ importFile.addEventListener("change", async () => {
     }
     const { profiles, skippedDomains } = parseBackup(data)
     const domains = Object.values(profiles).reduce((sum, profile) => sum + profile.domains.length, 0)
-    if (!confirm(`Import ${count(Object.keys(profiles).length, "profile")} with ${count(domains, "domain")}? Existing profiles are kept; new domains are added to them.`)) {
+    if (!confirm(`Import ${count(Object.keys(profiles).length, "profile")} with ${count(domains, "site")}? Existing profiles are kept; new sites are added to them.`)) {
       return
     }
     const result = await importProfiles(profiles)
     await view.refresh()
     const skipped = skippedDomains > 0 ? ` (skipped ${count(skippedDomains, "invalid entry", "invalid entries")})` : ""
-    setStatus(backupStatus, `Imported ${count(result.profilesAdded, "new profile")} and ${count(result.domainsAdded, "new domain")}${skipped}`)
+    setStatus(backupStatus, `Imported ${count(result.profilesAdded, "new profile")} and ${count(result.domainsAdded, "new site")}${skipped}`)
   } catch (error) {
     console.error("Import failed:", error)
     setStatus(backupStatus, userMessage(error), true)

@@ -76,7 +76,7 @@ describe('Firefox UI', () => {
   it('options: a large transparent image is kept as PNG within the size limits', async () => {
     await openOptions();
     await ext.runInPage(chooseGeneratedImage, { inputId: 'imageUpload', width: 3000, height: 2000, transparent: true });
-    await expect.poll(() => script(`return document.getElementById('imageStatus').textContent`), { timeout: 15000 }).toBe('Image saved');
+    await expect.poll(() => script(`return document.getElementById('imageStatus').textContent`), { timeout: 15000 }).toBe('Picture saved');
     const image = await ext.runInPage(storedImageInfo);
     expect(image?.type).toBe('image/png');
     expect(Math.max(image!.width, image!.height)).toBeLessThanOrEqual(1920);
@@ -86,7 +86,7 @@ describe('Firefox UI', () => {
   it('options: a large photo is scaled to 1920px, stored as JPEG and previewed', async () => {
     await openOptions();
     await ext.runInPage(chooseGeneratedImage, { inputId: 'imageUpload', width: 4000, height: 3000, transparent: false });
-    await expect.poll(() => script(`return document.getElementById('imageStatus').textContent`), { timeout: 15000 }).toBe('Image saved');
+    await expect.poll(() => script(`return document.getElementById('imageStatus').textContent`), { timeout: 15000 }).toBe('Picture saved');
     expect(await ext.runInPage(storedImageInfo)).toMatchObject({ type: 'image/jpeg', width: 1920, height: 1440 });
     expect(await script(`return document.getElementById('imagePreview').src`)).toMatch(/^data:image\/jpeg/);
   });
@@ -101,9 +101,9 @@ describe('Firefox UI', () => {
   it('options: importing a backup merges profiles and skips invalid entries', async () => {
     await openOptions();
     await ext.runInPage(chooseTextFile, { inputId: 'importFile', name: 'backup.json', type: 'application/json', content: BACKUP_FILE });
-    expect(await acceptNextDialog()).toMatch(/Import 2 profiles with 3 domains\?/);
+    expect(await acceptNextDialog()).toMatch(/Import 2 profiles with 3 sites\?/);
     await expect.poll(() => script(`return document.getElementById('backupStatus').textContent`))
-      .toBe('Imported 1 new profile and 3 new domains (skipped 1 invalid entry)');
+      .toBe('Imported 1 new profile and 3 new sites (skipped 1 invalid entry)');
     expect(await ext.runInPage(profilesByName)).toEqual({ Default: ['blocked.test', 'a.test', 'b.test'], Work: ['other.test'], Evening: ['tv.test'] });
   });
 
@@ -148,9 +148,9 @@ describe('Firefox UI', () => {
     };
     // Firefox's content color-scheme override: 0 = dark, 1 = light
     await ext.setPreference('layout.css.prefers-color-scheme.content-override', 0);
-    expect(await background()).toBe('rgb(18, 18, 18)');
+    expect(await background()).toBe('rgb(20, 25, 27)');
     await ext.setPreference('layout.css.prefers-color-scheme.content-override', 1);
-    expect(await background()).toBe('rgb(249, 249, 249)');
+    expect(await background()).toBe('rgb(250, 251, 251)');
   });
 
   it('popup: holding Enter on a remove button removes only that site', async () => {
