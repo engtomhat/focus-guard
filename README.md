@@ -14,30 +14,29 @@
 </div>
 
 <p align="center">
-  <img src="docs/images/popup.png" width="240" alt="Focus Guard popup with a list of blocked domains">
+  <img src="docs/images/popup.png" width="240" alt="Focus Guard popup with the active profile and a list of blocked sites">
   <img src="docs/images/popup-dark.png" width="240" alt="The popup in dark mode">
-  <img src="docs/images/blocked.png" width="330" alt="The page shown instead of a blocked site">
+  <img src="docs/images/blocked.png" width="240" alt="The page shown instead of a blocked site">
 </p>
 
 **Private by design:** everything stays in your browser. No accounts, no servers, no tracking. See the [privacy policy](PRIVACY.md).
 
 ## Features
 
-✅ **Domain Management**
-- Add/remove domains via popup or manager
-- Type domains any way you like (`https://www.Example.com/page`, `*.example.com`); they're cleaned up automatically
+✅ **Blocked Sites**
+- Add/remove sites in the popup or on the settings page
+- Type addresses any way you like (`https://www.Example.com/page`, `*.example.com`); they're cleaned up automatically
 - Blocking a site also blocks tabs already open on it
 - Export/import your profiles to a file (backup, or moving to another browser)
 
 ✅ **Custom Block Page**
 - Shows original blocked URL
-- Displays custom image (set in manager)
-- Falls back to default image
+- Shows your own picture (chosen on the settings page) or the default one
 
-✅ **Image Management**
-- Upload custom blocked image
+✅ **Your Own Picture**
+- Choose the picture shown on the blocked page
 - Automatic resizing (up to 1920px) and compression; transparency is kept
-- Preview of the current image in the manager
+- Preview of the current picture on the settings page
 
 ✅ **Cross-Browser Support**
 - Chrome (and Chromium-based browsers) and Firefox 140+, from one codebase
@@ -49,25 +48,25 @@
 - Automatic migration from old storage format
 
 ✅ **Accessibility**
-- Keyboard-friendly manager tabs and controls
+- Keyboard-friendly settings tabs and controls
 - Dark mode follows your system setting
 
 ## How it works
 
 ```mermaid
 graph TD
-    Popup[Popup] -->|add / remove domains, switch profile| Storage
-    Manager[Manager / options page] -->|profiles, image, backup| Storage
-    Storage[("Browser storage<br/>sync: profiles and domains<br/>local: active profile, image")]
+    Popup[Popup] -->|add / remove sites, switch profile| Storage
+    Settings[Settings page] -->|sites, profiles, picture, backup| Storage
+    Storage[("Browser storage<br/>sync: profiles and sites<br/>local: active profile, picture")]
     Storage -->|changes| Background
     Nav[Page navigation] --> Background
-    Background[Background] -->|blocked domain?| Blocked[Blocked page]
+    Background[Background] -->|blocked site?| Blocked[Blocked page]
 ```
 
 The background checks every page you start loading (and, when your blocklist changes, the tabs already open) against the active profile, and replaces blocked sites with the blocked page. It never reads page content and never uses the network. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is organized.
 
 <p align="center">
-  <img src="docs/images/options-domains.png" width="500" alt="The manager: profiles and blocked domains">
+  <img src="docs/images/options-domains.png" width="500" alt="The settings page: active profile and blocked sites">
 </p>
 
 ## Installation
@@ -134,8 +133,8 @@ Details (testing the release build first, forcing a version, rollback, store upl
 
 ## Usage
 
-- **Popup**: Quick domain management (click extension icon)
-- **Manager**: Full configuration (`Open Full Manager` in the popup, or the extension's options page)
+- **Popup**: add or remove sites and switch profile (click the extension icon)
+- **Settings page**: everything else (`Settings and profiles` in the popup, or the extension's options page)
 
 ## Contributing
 
@@ -158,7 +157,7 @@ Your support helps maintain and improve this extension!
 
 ## Privacy Notes
 - Focus Guard makes no network requests and uses no third-party services
-- Your profiles and blocked domains are stored in your browser, and synced only through your own browser account if browser sync is enabled
+- Your profiles and blocked sites are stored in your browser, and synced only through your own browser account if browser sync is enabled
 - No user activity data is collected by the extension itself
 
 Full details: [PRIVACY.md](PRIVACY.md).

@@ -21,12 +21,12 @@ The code is TypeScript, built with [WXT](https://wxt.dev):
 
 | Where | What |
 |---|---|
-| `src/entrypoints/` | The extension's pieces: `background.ts`, `popup/`, `options/` (the manager), `blocked/` |
+| `src/entrypoints/` | The extension's pieces: `background.ts`, `popup/`, `options/` (the settings page), `blocked/` |
 | `src/lib/core/` | Pure logic with no browser APIs (domain matching, blocking decision, profile rules): easy to unit-test |
 | `src/lib/storage.ts` | The only place that reads or writes stored data |
 | `src/lib/migration.ts` | Upgrades data saved by older versions |
 | `src/lib/blocker.ts` | Redirects tabs to the blocked page |
-| `src/lib/ui/` | Shared UI pieces for the popup and manager |
+| `src/lib/ui/` | Shared UI pieces for the popup and settings page |
 
 ## Checks
 
