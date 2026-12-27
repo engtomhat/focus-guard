@@ -84,7 +84,7 @@ async function deleteProfile() {
 }
 
 async function resetSettings() {
-  if (!confirm("Reset all settings? This deletes all profiles and blocked sites and restores the default picture.")) {
+  if (!confirm("Reset everything? This deletes all profiles and blocked sites and restores the default picture.")) {
     return
   }
   try {

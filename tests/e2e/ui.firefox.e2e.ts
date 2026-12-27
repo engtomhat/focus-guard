@@ -123,7 +123,7 @@ describe('Firefox UI', () => {
   it('options: Reset All asks first; cancelling keeps everything', async () => {
     await openOptions();
     await script(`setTimeout(() => document.getElementById('resetSettings').click(), 0)`);
-    expect(await acceptNextDialog(false)).toMatch(/Reset all settings/);
+    expect(await acceptNextDialog(false)).toMatch(/Reset everything/);
     await sleep(300);
     expect(Object.keys(await ext.runInPage(profilesByName)).sort()).toEqual(['Default', 'Work']);
 

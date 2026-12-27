@@ -142,7 +142,7 @@ describe('Chromium UI', () => {
     page.once('dialog', dialog => { message = dialog.message(); dialog.dismiss(); });
     await page.click('#resetSettings');
     await sleep(300);
-    expect(message).toMatch(/Reset all settings/);
+    expect(message).toMatch(/Reset everything/);
     expect(Object.keys(await page.evaluate(profilesByName)).sort()).toEqual(['Default', 'Work']);
 
     page.once('dialog', dialog => dialog.accept());
