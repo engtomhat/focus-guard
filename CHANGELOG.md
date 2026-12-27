@@ -1,6 +1,19 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [3.1.0](https://github.com/engtomhat/focus-guard/compare/v3.0.2...v3.1.0) (2026-12-27)
+
+### Features
+
+* **Focus Guard now works in Firefox for Android** (version 142 or later), with the same features as on desktop ([#91](https://github.com/engtomhat/focus-guard/pull/91), [#88](https://github.com/engtomhat/focus-guard/pull/88))
+* **A new look for the blocked page, popup and settings**, made to fit phones as well as desktops, including with large text. The active profile now stands out on all three ([#82](https://github.com/engtomhat/focus-guard/pull/82), [#85](https://github.com/engtomhat/focus-guard/pull/85), [#87](https://github.com/engtomhat/focus-guard/pull/87), [#92](https://github.com/engtomhat/focus-guard/pull/92))
+* **Clearer names:** "Open Full Manager" is now "Settings and profiles", and the settings page speaks of sites and pictures instead of domains and images ([#85](https://github.com/engtomhat/focus-guard/pull/85), [#87](https://github.com/engtomhat/focus-guard/pull/87))
+
+### Bug Fixes
+
+* **Long addresses no longer push the remove button out of view**; they wrap onto the next line ([#85](https://github.com/engtomhat/focus-guard/pull/85), [#87](https://github.com/engtomhat/focus-guard/pull/87))
+* **The default picture on the blocked page is sharper** ([#90](https://github.com/engtomhat/focus-guard/pull/90))
+
 ## [3.0.2](https://github.com/engtomhat/focus-guard/compare/v3.0.1...v3.0.2) (2026-12-27)
 
 ### Bug Fixes
