@@ -1,6 +1,12 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [3.0.2](https://github.com/engtomhat/focus-guard/compare/v3.0.1...v3.0.2) (2026-12-27)
+
+### Bug Fixes
+
+* **Links that redirect to a blocked site are now blocked.** Following a short link or a link tracker to a blocked site used to open it ([#77](https://github.com/engtomhat/focus-guard/pull/77))
+
 ## [3.0.1](https://github.com/engtomhat/focus-guard/compare/v3.0.0...v3.0.1) (2026-09-23)
 
 The version to install: 3.0.0 was not published to the stores.
