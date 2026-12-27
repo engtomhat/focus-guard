@@ -30,6 +30,16 @@ describe('Firefox', () => {
     expect(isBlockedPage(await ext.visit(url), url, 'Default')).toBe(true);
   });
 
+  it('blocks a link on another site that redirects to a blocked site', async () => {
+    const url = site.url('blocked.test', '/page');
+    expect(isBlockedPage(await ext.visit(site.redirect('fine.test', url)), url, 'Default')).toBe(true);
+  });
+
+  it('follows a redirect from a site that is not blocked to another', async () => {
+    const url = site.url('other.test');
+    expect(await ext.visit(site.redirect('fine.test', url))).toBe(url);
+  });
+
   it('does not take over the tab when a blocked site is embedded in an iframe', async () => {
     const url = site.url('host.test', '/embed.html');
     expect(await ext.visit(url)).toBe(url);

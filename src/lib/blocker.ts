@@ -34,6 +34,17 @@ export async function handleNavigation(details: NavigationTarget & { tabId: numb
 }
 
 /**
+ * Called when a page starts to load (webNavigation.onCommitted). Only server
+ * redirects need checking here: handleNavigation has seen every other address, and
+ * blocking those twice would load the blocked page twice.
+ */
+export async function handleCommitted(details: NavigationTarget & { tabId: number; transitionQualifiers: string[] }) {
+  if (details.transitionQualifiers.includes("server_redirect")) {
+    await handleNavigation(details)
+  }
+}
+
+/**
  * Check every open tab against the current blocklist. Navigations are checked as
  * they happen; this covers tabs that were already open when a domain was added,
  * the active profile changed, or the extension was installed.

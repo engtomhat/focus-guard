@@ -1,6 +1,6 @@
 import { browser } from "wxt/browser"
 import { defineBackground } from "wxt/utils/define-background"
-import { handleNavigation, recheckOpenTabs } from "@/lib/blocker"
+import { handleCommitted, handleNavigation, recheckOpenTabs } from "@/lib/blocker"
 import { migrate } from "@/lib/migration"
 import { onProfilesChanged } from "@/lib/storage"
 
@@ -23,9 +23,11 @@ function recheck() {
 export default defineBackground(() => {
   // Listeners must be registered synchronously so that events wake the background
 
-  browser.webNavigation.onBeforeNavigate.addListener(handleNavigation, {
-    url: [{ schemes: ["http", "https"] }],
-  })
+  // onBeforeNavigate blocks before the page loads, but only knows the address that
+  // was opened. onCommitted knows where a redirect (short link, link tracker) ended up.
+  const webPages = { url: [{ schemes: ["http", "https"] }] }
+  browser.webNavigation.onBeforeNavigate.addListener(handleNavigation, webPages)
+  browser.webNavigation.onCommitted.addListener(handleCommitted, webPages)
 
   // Blocklist or active profile changed (here or synced from another device)
   onProfilesChanged(recheck)
