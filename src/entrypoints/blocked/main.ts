@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const originalUrl = byId("originalUrl")
   originalUrl.textContent = url
-  // Long addresses are cut off on screen; hovering shows all of it
+  // Extremely long addresses are cut off after a few lines; hovering shows all of it
   originalUrl.title = url
   const site = siteName(url)
   if (site) {

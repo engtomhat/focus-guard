@@ -55,6 +55,11 @@ describe('Chromium UI', () => {
     expect(await page.textContent('#profileName')).toBe('Work');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
     expect((await page.locator('#copyUrlBtn').boundingBox())?.width).toBe(48);
+    // An ordinary long address wraps, so all of it can be read on a phone
+    const clipped = () => page.evaluate(() => { const code = document.getElementById('originalUrl')!; return code.scrollHeight > code.clientHeight; });
+    expect(await clipped()).toBe(true);
+    await page.goto(`${ext.origin}/blocked.html?url=${encodeURIComponent(`https://blocked.test/${'path/'.repeat(18)}`)}&profile=Work`);
+    expect(await clipped()).toBe(false);
     // The heading leaves out "www."; the address below it is always complete
     await page.goto(`${ext.origin}/blocked.html?url=${encodeURIComponent('https://www.blocked.test/')}&profile=Work`);
     expect(await page.textContent('h1')).toBe('blocked.test is blocked');

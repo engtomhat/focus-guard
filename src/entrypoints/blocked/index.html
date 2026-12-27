@@ -21,19 +21,19 @@
     <p>It’s on your <span id="profileName">Default</span> list.</p>
 
     <div class="blocked-url-display">
-      <div class="blocked-url">
-        <div class="blocked-url-label">
-          Page you tried to open
-          <span id="copyStatus" class="copy-status" role="status"></span>
-        </div>
-        <div id="originalUrl"></div>
+      <div class="blocked-url-label">
+        Page you tried to open
+        <span id="copyStatus" class="copy-status" role="status"></span>
       </div>
-      <button type="button" id="copyUrlBtn" class="icon-btn" title="Copy address" aria-label="Copy address">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="14" height="14" x="8" y="8" rx="2"></rect>
-          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-        </svg>
-      </button>
+      <div class="code-block">
+        <code id="originalUrl"></code>
+        <button type="button" id="copyUrlBtn" class="icon-btn" title="Copy address" aria-label="Copy address">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <p class="blocked-footer">To change your blocked sites, open Focus Guard from your browser’s menu or toolbar.</p>

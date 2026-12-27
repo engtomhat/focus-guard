@@ -648,18 +648,7 @@ button:active {
 }
 
 .blocked-url-display {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin-top: 28px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-}
-
-.blocked-url {
-  flex: 1;
-  min-width: 0;
 }
 
 .blocked-url-label {
@@ -668,12 +657,31 @@ button:active {
   justify-content: space-between;
   column-gap: 12px;
   color: var(--muted);
+  font-size: 14px;
 }
 
-#originalUrl {
+.code-block {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.code-block code {
+  flex: 1;
+  min-width: 0;
+  /* One line of text is centered on the 48px copy button; more lines grow downwards */
+  margin: 13px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+  font-size: 14px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .copy-status {
@@ -691,8 +699,6 @@ button:active {
   justify-content: center;
   width: 48px;
   height: 48px;
-  /* The icon, not the round touch area, lines up with the edge of the text */
-  margin-right: -14px;
   padding: 0;
   border-radius: 50%;
   background: transparent;
@@ -700,7 +706,7 @@ button:active {
 }
 
 .icon-btn:hover {
-  background: var(--tint);
+  background: var(--line);
   color: var(--ink);
 }
 
