@@ -1,23 +1,43 @@
 // Focus Guard Blocked Page Script
 // Shows when a blocked site is accessed
-import { loadImage } from "@/lib/storage"
+import { DEFAULT_IMAGE_PATH, loadImage } from "@/lib/storage"
 import { byId } from "@/lib/ui/dom"
 
 const FEEDBACK_MS = 1500
+
+/** The site to name in the heading (the full address is shown below it), or null if it can't be read */
+function siteName(url: string): string | null {
+  try {
+    return new URL(url).hostname.replace(/^www\.(?=.+\.)/, "") || null
+  } catch {
+    return null
+  }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search)
   const url = params.get("url") ?? ""
   const profile = params.get("profile")
 
-  byId("originalUrl").textContent = url
+  const originalUrl = byId("originalUrl")
+  originalUrl.textContent = url
+  // Extremely long addresses are cut off after a few lines; hovering shows all of it
+  originalUrl.title = url
+  const site = siteName(url)
+  if (site) {
+    byId("blockedSite").textContent = site
+  }
   if (profile) {
     byId("profileName").textContent = profile
   }
 
   // Load custom image if set
   loadImage().then((image) => {
-    byId<HTMLImageElement>("blockedImage").src = image
+    if (image !== DEFAULT_IMAGE_PATH) {
+      const blockedImage = byId<HTMLImageElement>("blockedImage")
+      blockedImage.src = image
+      blockedImage.alt = "Your focus reminder"
+    }
   })
 
   // Copy URL: feedback goes into its own status element, so repeated clicks

@@ -17,6 +17,17 @@
   --background: #fff;
   --background-alt: #f9f9f9;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  /* New look (3.1), used by the blocked page. Text colors meet WCAG AA (4.5:1) on --page and --surface */
+  --page: #fafbfb;
+  --surface: #fff;
+  --ink: #1b2326;
+  --muted: #566368;
+  --line: #dee4e6;
+  --accent: #1f6a85;
+  --on-accent: #fff;
+  --tint: #e6f0f3;
+  --error: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,6 +42,16 @@
     --background: #1e1e1e;
     --background-alt: #121212;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+
+    --page: #14191b;
+    --surface: #1b2123;
+    --ink: #e4eaec;
+    --muted: #a0adb2;
+    --line: #2b3437;
+    --accent: #86c6db;
+    --on-accent: #0b2129;
+    --tint: #1e2f36;
+    --error: #f2b8b5;
   }
 }
 
@@ -101,34 +122,6 @@ p {
   margin-bottom: 16px;
   color: var(--primary-text);
   text-align: center;
-}
-
-.blocked-message {
-  font-size: 18px;
-  margin-bottom: 24px;
-  color: var(--text);
-  text-align: center;
-}
-
-/* Blocked page specific styles */
-.blocked-page p {
-  text-align: center;
-}
-
-/* Profile badge on blocked page */
-.profile-badge {
-  display: inline-block;
-  background-color: var(--primary);
-  color: white;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 20px;
-}
-
-.profile-badge span {
-  font-weight: 600;
 }
 
 /* Sections */
@@ -445,74 +438,6 @@ button:active {
   border-radius: 8px;
 }
 
-.blocked-image {
-  max-width: 100%;
-  width: 500px;
-  margin: 32px auto;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-
-.blocked-image img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.blocked-url-display {
-  margin: 24px 0;
-  padding: 12px;
-  background-color: var(--background-alt);
-  border-radius: 8px;
-  color: var(--text-light);
-  font-size: 14px;
-  word-break: break-all;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  position: relative;
-}
-
-.url-text {
-  flex: 1;
-}
-
-.copy-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 6px;
-  cursor: pointer;
-  color: var(--text-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  min-width: 32px;
-  height: 32px;
-}
-
-.copy-btn:hover {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-  transform: none;
-}
-
-.copy-btn:active {
-  transform: scale(0.95);
-}
-
-.blocked-footer {
-  margin-top: 32px;
-  font-size: 14px;
-  color: var(--text-light);
-  text-align: center;
-}
-
 /* Buy Me a Coffee widget styles */
 .bmc-container {
   margin: 32px auto 0;
@@ -629,7 +554,7 @@ button:active {
     border-bottom-color: transparent;
   }
 }
-/* Status messages (image upload, backup, copy) */
+/* Status messages (image upload, backup) */
 .status-message {
   min-height: 1.5em;
   margin: 8px 0;
@@ -645,21 +570,12 @@ button:active {
 }
 
 .status-message.error,
-.copy-status.error,
 .input-error {
   color: var(--danger);
 }
 
-.copy-status {
-  min-width: 90px;
-  color: var(--primary-text);
-  font-size: 14px;
-  text-align: left;
-}
-
 @media (prefers-color-scheme: dark) {
   .status-message.error,
-  .copy-status.error,
   .input-error {
     color: #ef9a9a;
   }
@@ -680,4 +596,181 @@ button:active {
 .backup-actions .secondary-button {
   width: auto;
   flex: 1;
+}
+
+/* Blocked page: a centered card, with the name on its top edge and the coffee link below */
+.blocked-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 16px;
+  background-color: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Icon and name in a pill, centered on the top border of the card it starts */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  margin-top: -27px;
+  padding: 0 22px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 560px;
+  /* Room for the half of the .brand pill that sticks out */
+  margin-top: 27px;
+  padding: 0 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.blocked-page h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.blocked-page .profile-badge {
+  max-width: 100%;
+  margin: -4px 0 0;
+  padding: 8px 20px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  overflow-wrap: anywhere;
+}
+
+.profile-badge strong {
+  font-weight: 700;
+}
+
+/* Any shape of custom image is shown whole */
+.blocked-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 50vh;
+  border-radius: 14px;
+}
+
+.blocked-url-display {
+  width: 100%;
+}
+
+.blocked-url-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* "Link copied!" takes the label's place for a moment, so nothing moves */
+.blocked-url-label:has(.copy-status:not(:empty)) .label {
+  display: none;
+}
+
+.code-block {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.code-block code {
+  flex: 1;
+  min-width: 0;
+  /* One line of text is centered on the 48px copy button; more lines grow downwards */
+  margin: 13px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+.copy-status {
+  color: var(--accent);
+}
+
+.copy-status.error {
+  color: var(--error);
+}
+
+.icon-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+
+.icon-btn:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.blocked-page .blocked-footer {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-wrap: balance;
+}
+
+.blocked-page .bmc-container {
+  margin: 0;
+  padding: 0;
+}
+
+.blocked-page .bmc-container a,
+.blocked-page .bmc-container img {
+  display: block;
+}
+
+@media (min-width: 600px) {
+  .card {
+    padding: 0 32px 32px;
+  }
+
+  .blocked-page h1 {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .blocked-image {
+    filter: brightness(0.8);
+  }
 }
