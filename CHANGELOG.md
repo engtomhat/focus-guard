@@ -3,10 +3,9 @@
 All notable changes to this project will be documented in this file.
 ## [3.0.2](https://github.com/engtomhat/focus-guard/compare/v3.0.1...v3.0.2) (2026-12-27)
 
-
 ### Bug Fixes
 
-* block links that redirect to a blocked site ([#77](https://github.com/engtomhat/focus-guard/issues/77)) ([d09df24](https://github.com/engtomhat/focus-guard/commit/d09df24253fd80c43f4e3e50f63d8ccd5fbd91fd))
+* **Links that redirect to a blocked site are now blocked.** Following a short link or a link tracker to a blocked site used to open it ([#77](https://github.com/engtomhat/focus-guard/pull/77))
 
 ## [3.0.1](https://github.com/engtomhat/focus-guard/compare/v3.0.0...v3.0.1) (2026-09-23)
 
