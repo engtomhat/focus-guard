@@ -157,7 +157,7 @@ describe('Firefox UI', () => {
     await ext.seed({ default: { name: 'Default', domains: [] } }, 'default');
     await ext.openExtensionPage('/popup.html');
     await expect.poll(() => script(`return document.getElementById('profileSelectorContainer').hidden`)).toBe(true);
-    expect(await text('domainList')).toContain('No blocked domains yet');
+    expect(await text('domainList')).toContain('No sites blocked yet');
     await ext.seed(PROFILES, 'default');
     await ext.openExtensionPage('/popup.html');
     await expect.poll(() => script(`return document.getElementById('profileSelectorContainer').hidden`)).toBe(false);

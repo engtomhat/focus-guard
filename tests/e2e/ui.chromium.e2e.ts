@@ -170,13 +170,39 @@ describe('Chromium UI', () => {
     await page.close();
   });
 
+  it('popup: long addresses keep their remove button, and focus stays in the list', async () => {
+    const popup = await ext.context.newPage();
+    await popup.setViewportSize({ width: 360, height: 640 });
+    await popup.goto(`${ext.origin}/popup.html`);
+    const long = `${'a'.repeat(60)}.${'b'.repeat(60)}.test`;
+    for (const domain of [long, 'last.test']) {
+      await popup.fill('#domainInput', domain);
+      await popup.press('#domainInput', 'Enter');
+      await expect.poll(() => popup.inputValue('#domainInput')).toBe('');
+    }
+    const sites = await popup.locator('#domainList li').count();
+    expect(await popup.textContent('#siteCount')).toBe(`${sites} sites`);
+    const box = await popup.locator(`[data-domain="${long}"]`).boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+    expect(await popup.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    // Removing with the keyboard moves on to the next site, then to the one before
+    const focused = () => popup.evaluate(() => (document.activeElement as HTMLElement).dataset.domain);
+    await popup.focus(`[data-domain="${long}"]`);
+    await popup.keyboard.press('Enter');
+    await expect.poll(focused).toBe('last.test');
+    await popup.keyboard.press('Enter');
+    await expect.poll(() => popup.textContent('#siteCount')).toBe(`${sites - 2} site${sites === 3 ? '' : 's'}`);
+    expect(await popup.evaluate(() => document.activeElement?.className)).toBe('remove-btn');
+    await popup.close();
+  });
+
   it('popup: shows the profile selector only when there is more than one profile', async () => {
     const popup = await ext.context.newPage();
     await popup.goto(`${ext.origin}/popup.html`);
     await expect.poll(() => popup.isVisible('#profileSelectorContainer')).toBe(true);
     await ext.seed({ default: { name: 'Default', domains: [] } }, 'default');
     await expect.poll(() => popup.isVisible('#profileSelectorContainer')).toBe(false);
-    expect(await popup.textContent('#domainList')).toContain('No blocked domains yet');
+    expect(await popup.textContent('#domainList')).toContain('No sites blocked yet');
     await popup.close();
   });
 });

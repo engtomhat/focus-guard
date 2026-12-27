@@ -18,12 +18,14 @@
   --background-alt: #f9f9f9;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
-  /* New look (3.1), used by the blocked page. Text colors meet WCAG AA (4.5:1) on --page and --surface */
+  /* New look (3.1), used by the blocked page and the popup. Text colors meet WCAG AA (4.5:1) on --page and --surface */
   --page: #fafbfb;
   --surface: #fff;
   --ink: #1b2326;
   --muted: #566368;
   --line: #dee4e6;
+  /* Outline of input fields: 3:1 on --surface */
+  --field-line: #7b888d;
   --accent: #1f6a85;
   --on-accent: #fff;
   --tint: #e6f0f3;
@@ -48,6 +50,7 @@
     --ink: #e4eaec;
     --muted: #a0adb2;
     --line: #2b3437;
+    --field-line: #76858b;
     --accent: #86c6db;
     --on-accent: #0b2129;
     --tint: #1e2f36;
@@ -294,6 +297,15 @@ button:active {
   padding: 0;
   border-radius: 50%;
   margin-left: 8px;
+}
+
+.remove-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .remove-btn:hover {
@@ -773,4 +785,268 @@ button:active {
   .blocked-image {
     filter: brightness(0.8);
   }
+}
+
+/* Popup: a card with the active profile and its blocked sites */
+.popup-page {
+  /* Desktop browsers size the popup to its content, up to 600px high; phones show it full width (below) */
+  width: 360px;
+  background-color: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.popup-page main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.popup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Room for the half of the .brand pill that sticks out */
+  margin-top: 20px;
+  padding: 0 16px 4px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.popup-page .brand {
+  align-self: center;
+  height: 40px;
+  margin: -21px 0 0;
+  padding: 0 18px 0 12px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* The select fills the whole box, so a tap anywhere on it opens the list */
+.profile-picker {
+  position: relative;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.profile-picker label {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  pointer-events: none;
+}
+
+.profile-picker select {
+  display: block;
+  width: 100%;
+  height: 68px;
+  padding: 28px 48px 8px 16px;
+  border: 0;
+  border-radius: 16px;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.profile-picker option {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.profile-picker::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: 22px;
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.sites-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.sites-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.site-count,
+.field-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+  padding-right: 2px;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.field:has([aria-invalid]) {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+.field #domainInput {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 0 0 16px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  /* 16px or more, or phones zoom in when the field is tapped */
+  font: inherit;
+}
+
+.field #domainInput::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.field .icon-btn {
+  color: var(--accent);
+}
+
+.popup-page .input-error {
+  color: var(--error);
+  overflow-wrap: anywhere;
+}
+
+.popup-page #domainList {
+  /* Keeps the whole popup within 600px; the sixth row peeks out to show there is more */
+  max-height: 214px;
+  /* Out to the card's edge, so the scrollbar doesn't cover the buttons */
+  margin: 6px -16px 0;
+  padding: 0 16px;
+  overflow-y: auto;
+}
+
+.popup-page #domainList li {
+  gap: 8px;
+  min-height: 40px;
+  padding: 0;
+  border-color: var(--line);
+}
+
+.popup-page #domainList li:hover {
+  background: transparent;
+}
+
+/* A long address wraps instead of pushing the button out of view */
+#domainList li span {
+  min-width: 0;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.popup-page .empty-state {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.popup-page .remove-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0 8px 0 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.popup-page .remove-btn:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.outline-btn {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+}
+
+.outline-btn:hover {
+  background: var(--tint);
+}
+
+/* Firefox for Android: full width, with the name in its own title bar. main.ts sets the class,
+   because not every phone reports itself as a touch device to media queries */
+.popup-page.android {
+  width: auto;
+  min-width: 300px;
+}
+
+/* No name to carry here, so the profile and the sites are boxes of their own */
+.android .popup-card {
+  display: contents;
+}
+
+.android .sites {
+  padding: 16px 16px 4px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+/* Still there for screen readers */
+.popup-page.android .brand {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The page scrolls instead of the list */
+.popup-page.android #domainList {
+  max-height: none;
+  overflow: visible;
+}
+
+.popup-page.android #domainList li {
+  min-height: 52px;
+}
+
+.popup-page.android .remove-btn {
+  width: 48px;
+  height: 48px;
+  margin-right: 3px;
 }
