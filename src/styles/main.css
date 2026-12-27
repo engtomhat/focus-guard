@@ -1,24 +1,6 @@
-/* Base styles */
+/* Colors. Text colors meet WCAG AA (4.5:1) on --page and --surface */
 :root {
   color-scheme: light dark;
-  /* Darker green/red than before so white button text meets WCAG AA contrast (4.5:1) */
-  --primary: #2e7d32;
-  --primary-hover: #1b5e20;
-  --primary-tint: rgba(46, 125, 50, 0.12);
-  /* Green used for text on the page background */
-  --primary-text: #2e7d32;
-  --danger: #c62828;
-  --danger-hover: #b71c1c;
-  --disabled: #bdbdbd;
-  --focus: #1565c0;
-  --text: #333;
-  --text-light: #595959;
-  --border: #e0e0e0;
-  --background: #fff;
-  --background-alt: #f9f9f9;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-
-  /* New look (3.1), used by the blocked page and the popup. Text colors meet WCAG AA (4.5:1) on --page and --surface */
   --page: #fafbfb;
   --surface: #fff;
   --ink: #1b2326;
@@ -30,21 +12,11 @@
   --on-accent: #fff;
   --tint: #e6f0f3;
   --error: #b3261e;
+  --focus: #1565c0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --primary-tint: rgba(102, 187, 106, 0.16);
-    --primary-text: #81c784;
-    --disabled: #555;
-    --focus: #90caf9;
-    --text: #e6e6e6;
-    --text-light: #b0b0b0;
-    --border: #3a3a3a;
-    --background: #1e1e1e;
-    --background-alt: #121212;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-
     --page: #14191b;
     --surface: #1b2123;
     --ink: #e4eaec;
@@ -55,7 +27,15 @@
     --on-accent: #0b2129;
     --tint: #1e2f36;
     --error: #f2b8b5;
+    --focus: #90caf9;
   }
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 [hidden] {
@@ -67,564 +47,27 @@
   outline-offset: 2px;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 body {
+  background-color: var(--page);
+  color: var(--ink);
   font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--text);
+  font-size: 16px;
   line-height: 1.5;
-  background-color: var(--background-alt);
-}
-
-/* Container styles */
-.container {
-  width: 320px;
-  padding: 16px;
-}
-
-.blocked-container {
-  max-width: 600px;
-  margin: 48px auto;
-  padding: 32px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  background-color: var(--background);
-}
-
-.manager-container {
-  text-align: left;
-}
-
-/* Typography */
-h1 {
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  color: var(--text);
-}
-
-h2 {
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 12px;
-  color: var(--text);
-}
-
-p {
-  margin-bottom: 16px;
-  color: var(--text-light);
-}
-
-.blocked-title {
-  font-size: 32px;
-  margin-bottom: 16px;
-  color: var(--primary-text);
-  text-align: center;
-}
-
-/* Sections */
-.domain-section,
-.profile-section {
-  margin-bottom: 24px;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: left;
-}
-
-.profile-section {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.block-list {
-  margin-bottom: 20px;
-}
-
-/* Profile selector */
-.profile-selector-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.profile-selector {
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background-color: var(--background);
-  font-size: 14px;
-  min-width: 150px;
-  flex-grow: 1;
-}
-
-.profile-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.add-profile {
-  display: flex;
-  gap: 8px;
-}
-
-#profileNameInput {
-  flex-grow: 1;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-/* Domain list */
-.domain-list {
-  max-height: 300px;
-  overflow-y: auto;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  margin-bottom: 16px;
-  background-color: var(--background);
-}
-
-#domainList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-#domainList li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.2s;
-  text-align: left;
-}
-
-#domainList li:last-child {
-  border-bottom: none;
-}
-
-#domainList li:hover {
-  background-color: var(--background-alt);
-}
-
-#domainList li.empty {
-  color: var(--text-light);
-  font-style: italic;
-  justify-content: center;
-  padding: 16px;
-  text-align: center;
-}
-
-/* Form elements */
-.add-domain {
-  display: flex;
-  margin-top: 12px;
-  gap: 8px;
-}
-
-#domainInput {
-  flex-grow: 1;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-#domainInput:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary-tint);
 }
 
 button {
-  padding: 10px 16px;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
+  border: 0;
   cursor: pointer;
+  font: inherit;
   font-weight: 500;
   transition: background-color 0.2s, transform 0.1s;
-}
-
-button:hover {
-  background: var(--primary-hover);
 }
 
 button:active {
   transform: translateY(1px);
 }
 
-.danger-button {
-  background: var(--danger);
-}
-
-.danger-button:hover {
-  background: var(--danger-hover);
-}
-
-.danger-button.disabled {
-  background: var(--disabled);
-  cursor: not-allowed;
-}
-
-.danger-button.disabled:hover {
-  background: var(--disabled);
-}
-
-.remove-btn {
-  background: var(--danger);
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: bold;
-  padding: 0;
-  border-radius: 50%;
-  margin-left: 8px;
-}
-
-.remove-btn svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.remove-btn:hover {
-  background: var(--danger-hover);
-}
-
-.secondary-button {
-  background: transparent;
-  color: var(--primary-text);
-  border: 1px solid var(--primary);
-  width: 100%;
-  font-weight: 500;
-  padding: 10px 16px;
-  text-align: center;
-}
-
-.secondary-button:hover {
-  background: var(--primary-tint);
-}
-
-/* Manager link */
-.manager-link {
-  margin-top: 20px;
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
-}
-
-.manager-link a {
-  color: var(--primary-text);
-  text-decoration: none;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  transition: color 0.2s;
-}
-
-.manager-link a:hover {
-  color: var(--primary-hover);
-  text-decoration: underline;
-}
-
-.manager-link a::after {
-  content: "→";
-  margin-left: 6px;
-  font-size: 18px;
-}
-
-/* Image section */
-.image-section {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-
-.image-section h2 {
-  text-align: center;
-}
-
-.image-section p {
-  text-align: center;
-}
-
-.image-upload-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.image-actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.image-upload-label {
-  display: inline-block;
-  font: inherit;
-  padding: 10px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.2s;
-  text-align: center;
-  min-width: 160px;
-}
-
-.image-upload-label.primary-action {
-  background: var(--primary);
-  color: white;
-}
-
-.image-upload-label.primary-action:hover {
-  background: var(--primary-hover);
-}
-
-.image-upload-label.secondary-action {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.image-upload-label.secondary-action:hover {
-  background: var(--background-alt);
-}
-
-.reset-image-btn {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  min-width: 160px;
-  font-weight: 500;
-  padding: 10px 16px;
-}
-
-.reset-image-btn:hover {
-  background: var(--background-alt);
-}
-
-#imageUpload {
-  display: none;
-}
-
-.image-preview {
-  width: 100%;
-  max-width: 300px;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  margin-top: 16px;
-}
-
-.image-preview img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-}
-
-/* Buy Me a Coffee widget styles */
-.bmc-container {
-  margin: 32px auto 0;
-  text-align: center;
-  padding: 16px 0;
-}
-
-.bmc-container img {
-  height: 50px;
-  width: auto;
-}
-
-/* Profile header - always visible */
-.profile-header {
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid var(--border);
-}
-
-.active-profile-section h2 {
-  margin-bottom: 12px;
-  color: var(--primary-text);
-}
-
-/* Tab navigation */
-.tab-navigation {
-  display: flex;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
-  gap: 0;
-}
-
-.tab-btn {
-  background: transparent;
-  border: none;
-  padding: 12px 20px;
-  cursor: pointer;
-  font-weight: 500;
-  color: var(--text-light);
-  border-bottom: 3px solid transparent;
-  transition: all 0.2s;
-  flex: 1;
-  text-align: center;
-}
-
-.tab-btn:hover {
-  background: var(--background-alt);
-  color: var(--text);
-  transform: none;
-}
-
-.tab-btn.active {
-  color: var(--primary-text);
-  border-bottom-color: var(--primary);
-  background: var(--background-alt);
-}
-
-/* Tab content */
-.tab-content {
-  min-height: 400px;
-}
-
-.tab-panel {
-  display: none;
-}
-
-.tab-panel.active {
-  display: block;
-}
-
-.tab-section {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.tab-section:last-child {
-  border-bottom: none;
-}
-
-.tab-section h3 {
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 8px;
-  color: var(--text);
-}
-
-/* Profile controls in settings tab */
-.profile-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.profile-actions {
-  display: flex;
-  gap: 12px;
-}
-
-/* Responsive adjustments */
-@media (max-width: 600px) {
-  .tab-navigation {
-    flex-direction: column;
-  }
-
-  .tab-btn {
-    text-align: left;
-    border-bottom: none;
-    border-left: 3px solid transparent;
-  }
-
-  .tab-btn.active {
-    border-left-color: var(--primary);
-    border-bottom-color: transparent;
-  }
-}
-/* Status messages (image upload, backup) */
-.status-message {
-  min-height: 1.5em;
-  margin: 8px 0;
-  color: var(--text-light);
-  font-size: 14px;
-}
-
-.input-error {
-  margin: 6px 0 0;
-  color: var(--danger);
-  font-size: 14px;
-  text-align: left;
-}
-
-.status-message.error,
-.input-error {
-  color: var(--danger);
-}
-
-@media (prefers-color-scheme: dark) {
-  .status-message.error,
-  .input-error {
-    color: #ef9a9a;
-  }
-}
-
-.empty-state {
-  color: var(--text-light);
-  font-style: italic;
-  justify-content: center;
-}
-
-.backup-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.backup-actions .secondary-button {
-  width: auto;
-  flex: 1;
-}
-
-/* Blocked page: a centered card, with the name on its top edge and the coffee link below */
-.blocked-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 20px 16px;
-  background-color: var(--page);
-  color: var(--ink);
-  font-size: 16px;
-  text-align: center;
-}
+/* Shared by the pages ------------------------------------------------------ */
 
 /* Icon and name in a pill, centered on the top border of the card it starts */
 .brand {
@@ -656,175 +99,12 @@ button:active {
   background: var(--surface);
 }
 
-.blocked-page h1 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.blocked-page .profile-badge {
-  max-width: 100%;
-  margin: -4px 0 0;
-  padding: 8px 20px;
-  border-radius: 22px;
-  background: var(--accent);
-  color: var(--on-accent);
-  overflow-wrap: anywhere;
-}
-
-.profile-badge strong {
-  font-weight: 700;
-}
-
-/* Any shape of custom image is shown whole */
-.blocked-image {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 50vh;
-  border-radius: 14px;
-}
-
-.blocked-url-display {
-  width: 100%;
-}
-
-.blocked-url-label {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* "Link copied!" takes the label's place for a moment, so nothing moves */
-.blocked-url-label:has(.copy-status:not(:empty)) .label {
-  display: none;
-}
-
-.code-block {
-  display: flex;
-  align-items: flex-start;
-  margin-top: 8px;
-  padding: 4px 4px 4px 16px;
-  border-radius: 12px;
-  background: var(--tint);
-}
-
-.code-block code {
-  flex: 1;
-  min-width: 0;
-  /* One line of text is centered on the 48px copy button; more lines grow downwards */
-  margin: 13px 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
-  font-size: 14px;
-  line-height: 22px;
-  text-align: left;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  overflow: hidden;
-}
-
-.copy-status {
-  color: var(--accent);
-}
-
-.copy-status.error {
-  color: var(--error);
-}
-
-.icon-btn {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
-}
-
-.icon-btn:hover {
-  background: var(--line);
-  color: var(--ink);
-}
-
-.blocked-page .blocked-footer {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  text-wrap: balance;
-}
-
-.blocked-page .bmc-container {
-  margin: 0;
-  padding: 0;
-}
-
-.blocked-page .bmc-container a,
-.blocked-page .bmc-container img {
-  display: block;
-}
-
-@media (min-width: 600px) {
-  .card {
-    padding: 0 32px 32px;
-  }
-
-  .blocked-page h1 {
-    font-size: 32px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .blocked-image {
-    filter: brightness(0.8);
-  }
-}
-
-/* Popup: a card with the active profile and its blocked sites */
-.popup-page {
-  /* Desktop browsers size the popup to its content, up to 600px high; phones show it full width (below) */
-  width: 360px;
-  background-color: var(--page);
-  color: var(--ink);
-  font-size: 16px;
-}
-
-.popup-page main {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 12px 16px;
-}
-
-.popup-card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  /* Room for the half of the .brand pill that sticks out */
-  margin-top: 20px;
-  padding: 0 16px 4px;
+.box,
+.android .sites {
+  padding: 16px 16px 4px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--surface);
-}
-
-.popup-page .brand {
-  align-self: center;
-  height: 40px;
-  margin: -21px 0 0;
-  padding: 0 18px 0 12px;
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1;
 }
 
 /* Same badge as on the blocked page. The real select lies invisibly on top of it, so the badge
@@ -874,6 +154,75 @@ button:active {
   cursor: pointer;
 }
 
+/* Any shape of custom image is shown whole */
+.blocked-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 50vh;
+  border-radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .blocked-image {
+    filter: brightness(0.8);
+  }
+}
+
+.icon-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+
+.icon-btn:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.outline-btn {
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.outline-btn:hover {
+  background: var(--tint);
+}
+
+.outline-btn.danger {
+  color: var(--error);
+}
+
+.outline-btn:disabled {
+  background: transparent;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.bmc-container a,
+.bmc-container img {
+  display: block;
+}
+
+.bmc-container img {
+  width: auto;
+  height: 50px;
+}
+
+/* Blocked sites, on the popup and the settings page */
 .sites-header {
   display: flex;
   align-items: baseline;
@@ -914,7 +263,7 @@ button:active {
   box-shadow: 0 0 0 1px var(--error);
 }
 
-.field #domainInput {
+.field input {
   flex: 1;
   min-width: 0;
   height: 50px;
@@ -927,7 +276,12 @@ button:active {
   font: inherit;
 }
 
-.field #domainInput::placeholder {
+/* The whole field shows the focus, see .field:focus-within */
+.field input:focus-visible {
+  outline: none;
+}
+
+.field input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
@@ -936,29 +290,29 @@ button:active {
   color: var(--accent);
 }
 
-.popup-page .input-error {
+.input-error {
+  margin-top: 6px;
   color: var(--error);
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
-.popup-page #domainList {
-  /* Keeps the whole popup within 600px; the sixth row peeks out to show there is more */
-  max-height: 226px;
-  /* Out to the card's edge, so the scrollbar doesn't cover the buttons */
-  margin: 6px -16px 0;
-  padding: 0 16px;
-  overflow-y: auto;
+#domainList {
+  margin-top: 6px;
+  list-style: none;
 }
 
-.popup-page #domainList li {
+#domainList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  min-height: 40px;
-  padding: 0;
-  border-color: var(--line);
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
 }
 
-.popup-page #domainList li:hover {
-  background: transparent;
+#domainList li:last-child {
+  border-bottom: 0;
 }
 
 /* A long address wraps instead of pushing the button out of view */
@@ -968,37 +322,198 @@ button:active {
   overflow-wrap: anywhere;
 }
 
-.popup-page .empty-state {
+#domainList .empty-state {
   color: var(--muted);
-  font-style: normal;
 }
 
-.popup-page .remove-btn {
+.remove-btn {
+  display: flex;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  margin: 0 8px 0 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  /* The X lines up with the + in the field above */
+  margin-right: 3px;
+  border-radius: 50%;
   background: transparent;
   color: var(--muted);
 }
 
-.popup-page .remove-btn:hover {
+.remove-btn:hover {
   background: var(--tint);
   color: var(--ink);
 }
 
-.outline-btn {
-  min-height: 48px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--accent);
-  font: inherit;
-  font-weight: 500;
+.remove-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
-.outline-btn:hover {
+/* Blocked page: a centered card, with the name on its top edge and the coffee link below */
+.blocked-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 16px;
+  background-color: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+  text-align: center;
+}
+
+.blocked-page h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.blocked-page .profile-badge {
+  max-width: 100%;
+  margin: -4px 0 0;
+  padding: 8px 20px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  overflow-wrap: anywhere;
+}
+
+.profile-badge strong {
+  font-weight: 700;
+}
+
+.blocked-url-display {
+  width: 100%;
+}
+
+.blocked-url-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* "Link copied!" takes the label's place for a moment, so nothing moves */
+.blocked-url-label:has(.copy-status:not(:empty)) .label {
+  display: none;
+}
+
+.code-block {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 12px;
   background: var(--tint);
+}
+
+.code-block code {
+  flex: 1;
+  min-width: 0;
+  /* One line of text is centered on the 48px copy button; more lines grow downwards */
+  margin: 13px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+.copy-status {
+  color: var(--accent);
+}
+
+.copy-status.error {
+  color: var(--error);
+}
+
+.blocked-page .blocked-footer {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-wrap: balance;
+}
+
+@media (min-width: 600px) {
+  .blocked-page .card {
+    padding: 0 32px 32px;
+  }
+
+  .blocked-page h1 {
+    font-size: 32px;
+  }
+}
+
+/* Popup: a card with the active profile and its blocked sites */
+.popup-page {
+  /* Desktop browsers size the popup to its content, up to 600px high; phones show it full width (below) */
+  width: 360px;
+  background-color: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.popup-page main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+
+.popup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Room for the half of the .brand pill that sticks out */
+  margin-top: 20px;
+  padding: 0 16px 4px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.popup-page .brand {
+  align-self: center;
+  height: 40px;
+  margin: -21px 0 0;
+  padding: 0 18px 0 12px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Compact rows; the list scrolls to keep the whole popup within 600px. The sixth row shows there is more */
+.popup-page:not(.android) #domainList {
+  max-height: 226px;
+  /* Out to the card's edge, so the scrollbar doesn't cover the buttons */
+  margin: 6px -16px 0;
+  padding: 0 16px;
+  overflow-y: auto;
+}
+
+.popup-page:not(.android) #domainList li {
+  min-height: 40px;
+}
+
+.popup-page:not(.android) .remove-btn {
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
 }
 
 /* Firefox for Android: full width, with the name in its own title bar. main.ts sets the class,
@@ -1008,7 +523,7 @@ button:active {
   min-width: 300px;
 }
 
-/* No name to carry here, so the profile and the sites are boxes of their own */
+/* No name to carry here, so the profile and the sites stand on their own */
 .android .popup-card {
   display: contents;
 }
@@ -1016,13 +531,6 @@ button:active {
 .popup-page.android main {
   gap: 12px;
   padding: 16px;
-}
-
-.android .sites {
-  padding: 16px 16px 4px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
 }
 
 /* Still there for screen readers */
@@ -1034,18 +542,105 @@ button:active {
   clip-path: inset(50%);
 }
 
-/* The page scrolls instead of the list */
-.popup-page.android #domainList {
-  max-height: none;
-  overflow: visible;
+/* Settings page: a card with the active profile and the tabs, then a box per section */
+.settings-page {
+  max-width: 592px;
+  margin: 0 auto;
+  padding: 20px 16px;
 }
 
-.popup-page.android #domainList li {
+.settings-page .card {
+  gap: 14px;
+  padding-bottom: 0;
+}
+
+.settings-page .bmc-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.tabs {
+  display: flex;
+  align-self: stretch;
+  border-top: 1px solid var(--line);
+  margin: 0 -20px;
+  padding: 0 12px;
+}
+
+.tab-btn {
+  position: relative;
+  flex: 1 1 auto;
   min-height: 52px;
+  padding: 4px;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted);
 }
 
-.popup-page.android .remove-btn {
-  width: 48px;
-  height: 48px;
-  margin-right: 3px;
+.tab-btn:hover,
+.tab-btn[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.settings-page .box h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.settings-page .box:not(:has(#domainList)) {
+  padding-bottom: 16px;
+}
+
+.settings-page h2 + .field-label {
+  display: block;
+  margin-top: 8px;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.settings-page .blocked-image {
+  margin: 12px auto 0;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.button-row .outline-btn {
+  flex: 1;
+  padding: 8px;
+  border-color: var(--field-line);
+}
+
+.status-message:not(:empty) {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status-message.error {
+  color: var(--error);
 }

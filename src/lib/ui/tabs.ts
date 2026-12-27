@@ -9,11 +9,9 @@ export function setUpTabs(tabList: HTMLElement) {
       const selected = other === tab
       other.setAttribute("aria-selected", String(selected))
       other.tabIndex = selected ? 0 : -1
-      other.classList.toggle("active", selected)
       const panel = document.getElementById(other.getAttribute("aria-controls") ?? "")
       if (panel) {
         panel.hidden = !selected
-        panel.classList.toggle("active", selected)
       }
     }
     if (focus) {

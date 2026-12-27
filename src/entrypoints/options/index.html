@@ -2,113 +2,102 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="manifest.open_in_tab" content="true">
-  <title>Focus Guard Manager</title>
+  <title>Focus Guard settings</title>
   <link rel="stylesheet" href="../../styles/main.css">
   <script src="./main.ts" type="module"></script>
 </head>
-<body>
-  <main class="blocked-container manager-container">
-    <h1 class="blocked-title">Focus Guard Manager</h1>
+<body class="settings-page">
+  <main>
+    <!-- Always visible: the active profile and the tabs -->
+    <div class="card">
+      <h1 class="brand">
+        <img src="/images/icon128.png" alt="" width="32" height="32">
+        Focus Guard
+      </h1>
 
-    <!-- Always visible profile section -->
-    <div class="profile-header">
-      <div class="active-profile-section">
-        <h2>Active Profile</h2>
-        <div class="profile-selector-container">
-          <label for="profileSelector">Current Profile:</label>
-          <select id="profileSelector" class="profile-selector"></select>
-        </div>
+      <div class="profile-picker">
+        <span aria-hidden="true">Active profile: <strong id="profileName"></strong></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="profileSelector" aria-label="Active profile"></select>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Settings sections">
+        <button type="button" class="tab-btn" role="tab" id="tab-domains" aria-controls="domains-tab" aria-selected="true">Sites</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-appearance" aria-controls="appearance-tab" aria-selected="false">Blocked page</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-settings" aria-controls="settings-tab" aria-selected="false">Settings</button>
       </div>
     </div>
 
-    <!-- Tab navigation -->
-    <div class="tab-navigation" role="tablist" aria-label="Manager sections">
-      <button type="button" class="tab-btn" role="tab" id="tab-domains" aria-controls="domains-tab" aria-selected="true">Blocked Domains</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-appearance" aria-controls="appearance-tab" aria-selected="false">Appearance</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-settings" aria-controls="settings-tab" aria-selected="false">Settings</button>
+    <div id="domains-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-domains">
+      <section class="box" aria-labelledby="sitesHeading">
+        <div class="sites-header">
+          <h2 id="sitesHeading">Blocked sites</h2>
+          <span id="siteCount" class="site-count"></span>
+        </div>
+
+        <label for="domainInput" class="field-label">Add a site</label>
+        <div class="field">
+          <input type="text" id="domainInput" aria-describedby="domainInput-error" placeholder="example.com" inputmode="url" enterkeyhint="done" autocapitalize="none" autocomplete="off" spellcheck="false">
+          <button type="button" id="addDomain" class="icon-btn" aria-label="Add site">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <p id="domainInput-error" class="input-error" role="alert" hidden></p>
+
+        <ul id="domainList" aria-labelledby="sitesHeading"></ul>
+      </section>
     </div>
 
-    <!-- Tab content -->
-    <div class="tab-content">
+    <div id="appearance-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-appearance" hidden>
+      <section class="box">
+        <h2>Picture</h2>
+        <p class="hint">Shown when you open a blocked site.</p>
+        <img src="/images/default-blocked.png" alt="Current picture" id="imagePreview" class="blocked-image">
+        <div class="button-row">
+          <button type="button" id="uploadImage" class="outline-btn">Choose a picture</button>
+          <button type="button" id="resetImage" class="outline-btn">Use default</button>
+        </div>
+        <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+        <p id="imageStatus" class="status-message" role="status"></p>
+      </section>
+    </div>
 
-      <!-- Blocked Domains Tab -->
-      <section id="domains-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-domains">
-        <div class="tab-section">
-          <h3>Manage Blocked Domains</h3>
-          <p>Add websites that distract you from your work or studies for the current profile.</p>
-
-          <div class="domain-list">
-            <ul id="domainList" aria-label="Blocked domains"></ul>
-          </div>
-
-          <div class="add-domain">
-            <input type="text" id="domainInput" aria-describedby="domainInput-error" aria-label="Domain to block" placeholder="Enter domain to block (e.g., facebook.com)">
-            <button type="button" id="addDomain">Add Domain</button>
-          </div>
-          <p id="domainInput-error" class="input-error" role="alert" hidden></p>
+    <div id="settings-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <section class="box">
+        <h2>Profiles</h2>
+        <label for="profileNameInput" class="field-label">New profile</label>
+        <div class="field">
+          <input type="text" id="profileNameInput" aria-describedby="profileNameInput-error" placeholder="Evening" enterkeyhint="done" autocomplete="off" maxlength="40">
+          <button type="button" id="addProfile" class="icon-btn" aria-label="Create profile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <p id="profileNameInput-error" class="input-error" role="alert" hidden></p>
+        <div class="button-row">
+          <button type="button" id="deleteProfile" class="outline-btn danger">Delete profile</button>
         </div>
       </section>
 
-      <!-- Appearance Tab -->
-      <section id="appearance-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-appearance" hidden>
-        <div class="tab-section">
-          <h3>Focus Reminder Image</h3>
-          <p>This image will be displayed when you try to access a blocked site.</p>
-
-          <div class="image-upload-container">
-            <div class="image-actions">
-              <button type="button" id="uploadImage" class="image-upload-label primary-action">Upload Custom Image</button>
-              <button type="button" id="resetImage" class="image-upload-label secondary-action">Reset to Default</button>
-            </div>
-
-            <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
-            <p id="imageStatus" class="status-message" role="status"></p>
-
-            <div class="image-preview">
-              <img src="/images/default-blocked.png" alt="Current focus reminder image" id="imagePreview">
-            </div>
-          </div>
+      <section class="box">
+        <h2>Backup</h2>
+        <p class="hint">Move your profiles and sites to another device. Importing never removes anything.</p>
+        <div class="button-row">
+          <button type="button" id="exportBackup" class="outline-btn">Export</button>
+          <button type="button" id="importBackup" class="outline-btn">Import</button>
         </div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <p id="backupStatus" class="status-message" role="status"></p>
       </section>
 
-      <!-- Settings Tab -->
-      <section id="settings-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
-        <div class="tab-section">
-          <h3>Profile Management</h3>
-          <p>Create and manage different blocking profiles for various activities.</p>
-
-          <div class="profile-controls">
-            <div class="add-profile">
-              <input type="text" id="profileNameInput" aria-describedby="profileNameInput-error" aria-label="New profile name" placeholder="New profile name (e.g., Work, Study)" maxlength="40">
-              <button type="button" id="addProfile">Create Profile</button>
-            </div>
-            <p id="profileNameInput-error" class="input-error" role="alert" hidden></p>
-
-            <div class="profile-actions">
-              <button type="button" id="deleteProfile" class="danger-button">Delete Current Profile</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-section">
-          <h3>Backup</h3>
-          <p>Save your profiles and blocked domains to a file, or add them from one (for example, on another browser). Importing never removes anything.</p>
-          <div class="backup-actions">
-            <button type="button" id="exportBackup" class="secondary-button">Export to File</button>
-            <button type="button" id="importBackup" class="secondary-button">Import from File</button>
-            <input type="file" id="importFile" accept=".json,application/json" hidden>
-          </div>
-          <p id="backupStatus" class="status-message" role="status"></p>
-        </div>
-
-        <div class="tab-section">
-          <h3>Reset Settings</h3>
-          <p>This will delete all profiles, domains, and custom settings.</p>
-          <button type="button" id="resetSettings" class="danger-button">Reset All Settings</button>
+      <section class="box">
+        <h2>Start over</h2>
+        <p class="hint">Deletes all profiles and sites, and your picture.</p>
+        <div class="button-row">
+          <button type="button" id="resetSettings" class="outline-btn danger">Reset everything</button>
         </div>
       </section>
-
     </div>
   </main>
 
