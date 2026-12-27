@@ -82,8 +82,8 @@ describe('firefox-specific manifest', () => {
     expect(settings.gecko.data_collection_permissions).toEqual({ required: ['none'] });
     // The first version that supports data_collection_permissions (AMO warns otherwise)
     expect(settings.gecko.strict_min_version).toBe('140.0');
-    // Declaring gecko_android lists the add-on for Firefox for Android: only once it's tested (#67)
-    expect(settings).not.toHaveProperty('gecko_android');
+    // Lists the add-on for Firefox for Android (#67), where that support came two versions later
+    expect(settings.gecko_android).toEqual({ strict_min_version: '142.0' });
   });
 
   it('uses an event page background (Firefox has no service workers for extensions)', () => {

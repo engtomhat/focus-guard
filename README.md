@@ -40,7 +40,8 @@
 - Preview of the current image in the manager
 
 ✅ **Cross-Browser Support**
-- Chrome (and Chromium-based browsers) and Firefox 140+, from one codebase (Firefox for Android: [planned](https://github.com/engtomhat/focus-guard/issues/67))
+- Chrome (and Chromium-based browsers) and Firefox 140+, from one codebase
+- Firefox for Android 142+
 
 ✅ **Profile Management**
 - Manage multiple blocklists

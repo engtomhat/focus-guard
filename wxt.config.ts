@@ -56,8 +56,9 @@ export default defineConfig({
             strict_min_version: '140.0',
             data_collection_permissions: { required: ['none'] },
           },
-          // No gecko_android: that key is what lists the add-on for Firefox for Android,
-          // which isn't supported yet (see issue #67)
+          // This key is what lists the add-on for Firefox for Android. 142 is the first
+          // version there that supports data_collection_permissions
+          gecko_android: { strict_min_version: '142.0' },
         },
       }),
     };
