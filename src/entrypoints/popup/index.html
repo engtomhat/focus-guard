@@ -2,35 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../styles/main.css">
   <title>Focus Guard</title>
   <script src="./main.ts" type="module"></script>
 </head>
-<body>
-  <main class="container">
-    <h1>Focus Guard</h1>
+<body class="popup-page">
+  <main>
+    <div class="popup-card">
+      <!-- Firefox for Android already shows the name above the popup, so CSS hides this there -->
+      <h1 class="brand">
+        <img src="/images/icon128.png" alt="" width="28" height="28">
+        Focus Guard
+      </h1>
 
-    <div id="profileSelectorContainer" class="profile-selector-container" hidden>
-      <label for="profileSelector">Active Profile:</label>
-      <select id="profileSelector" class="profile-selector"></select>
-    </div>
-
-    <div class="block-list">
-      <h2>Blocked Domains</h2>
-      <div class="domain-list">
-        <ul id="domainList" aria-label="Blocked domains"></ul>
+      <div id="profileSelectorContainer" class="profile-picker" hidden>
+        <span aria-hidden="true">Active profile: <strong id="profileName"></strong></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="profileSelector" aria-label="Active profile"></select>
       </div>
 
-      <div class="add-domain">
-        <input type="text" id="domainInput" aria-describedby="domainInput-error" aria-label="Domain to block" placeholder="Enter domain to block (e.g., facebook.com)">
-        <button type="button" id="addDomain">Add</button>
-      </div>
-      <p id="domainInput-error" class="input-error" role="alert" hidden></p>
+      <section class="sites" aria-labelledby="sitesHeading">
+        <div class="sites-header">
+          <h2 id="sitesHeading">Blocked sites</h2>
+          <span id="siteCount" class="site-count"></span>
+        </div>
+
+        <label for="domainInput" class="field-label">Add a site</label>
+        <div class="field">
+          <input type="text" id="domainInput" aria-describedby="domainInput-error" placeholder="example.com" inputmode="url" enterkeyhint="done" autocapitalize="none" autocomplete="off" spellcheck="false">
+          <button type="button" id="addDomain" class="icon-btn" aria-label="Add site">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <p id="domainInput-error" class="input-error" role="alert" hidden></p>
+
+        <ul id="domainList" aria-labelledby="sitesHeading"></ul>
+      </section>
     </div>
 
-    <div class="manager-link">
-      <button type="button" id="openManager" class="secondary-button">Open Full Manager</button>
-    </div>
+    <button type="button" id="openManager" class="outline-btn">Settings and profiles</button>
   </main>
 </body>
 </html>

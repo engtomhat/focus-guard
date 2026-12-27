@@ -170,13 +170,58 @@ describe('Chromium UI', () => {
     await page.close();
   });
 
+  it('popup: long addresses keep their remove button, and focus stays in the list', async () => {
+    const popup = await ext.context.newPage();
+    await popup.setViewportSize({ width: 360, height: 640 });
+    await popup.goto(`${ext.origin}/popup.html`);
+    const long = `${'a'.repeat(60)}.${'b'.repeat(60)}.test`;
+    for (const domain of [long, 'last.test']) {
+      await popup.fill('#domainInput', domain);
+      await popup.press('#domainInput', 'Enter');
+      await expect.poll(() => popup.inputValue('#domainInput')).toBe('');
+    }
+    const sites = await popup.locator('#domainList li').count();
+    expect(await popup.textContent('#siteCount')).toBe(`${sites} sites`);
+    const box = await popup.locator(`[data-domain="${long}"]`).boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+    expect(await popup.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    // Removing with the keyboard moves on to the next site, then to the one before
+    const focused = () => popup.evaluate(() => (document.activeElement as HTMLElement).dataset.domain);
+    await popup.focus(`[data-domain="${long}"]`);
+    await popup.keyboard.press('Enter');
+    await expect.poll(focused).toBe('last.test');
+    await popup.keyboard.press('Enter');
+    await expect.poll(() => popup.textContent('#siteCount')).toBe(`${sites - 2} site${sites === 3 ? '' : 's'}`);
+    expect(await popup.evaluate(() => document.activeElement?.className)).toBe('remove-btn');
+    await popup.close();
+  });
+
+  it('popup: holding Enter on a remove button removes only that site', async () => {
+    await ext.seed({ default: { name: 'Default', domains: ['a.test', 'b.test', 'c.test', 'd.test', 'e.test'] } }, 'default');
+    const popup = await ext.context.newPage();
+    await popup.goto(`${ext.origin}/popup.html`);
+    await popup.focus('[data-domain="b.test"]');
+    // Every down after the first, without an up, is a key repeat
+    for (let i = 0; i < 8; i++) {
+      await popup.keyboard.down('Enter');
+      await popup.waitForTimeout(100);
+    }
+    await popup.keyboard.up('Enter');
+    expect(await popup.$$eval('#domainList li', items => items.map(item => item.textContent))).toEqual(['a.test', 'c.test', 'd.test', 'e.test']);
+    await popup.close();
+  });
+
   it('popup: shows the profile selector only when there is more than one profile', async () => {
     const popup = await ext.context.newPage();
     await popup.goto(`${ext.origin}/popup.html`);
     await expect.poll(() => popup.isVisible('#profileSelectorContainer')).toBe(true);
+    // The badge names the active profile and follows the selector
+    expect(await popup.textContent('#profileName')).toBe('Default');
+    await popup.selectOption('#profileSelector', 'work');
+    await expect.poll(() => popup.textContent('#profileName')).toBe('Work');
     await ext.seed({ default: { name: 'Default', domains: [] } }, 'default');
     await expect.poll(() => popup.isVisible('#profileSelectorContainer')).toBe(false);
-    expect(await popup.textContent('#domainList')).toContain('No blocked domains yet');
+    expect(await popup.textContent('#domainList')).toContain('No sites blocked yet');
     await popup.close();
   });
 });

@@ -153,11 +153,26 @@ describe('Firefox UI', () => {
     expect(await background()).toBe('rgb(249, 249, 249)');
   });
 
+  it('popup: holding Enter on a remove button removes only that site', async () => {
+    await ext.seed({ default: { name: 'Default', domains: ['a.test', 'b.test', 'c.test', 'd.test', 'e.test'] } }, 'default');
+    await ext.openExtensionPage('/popup.html');
+    await expect.poll(() => script(`return document.querySelectorAll('.remove-btn').length`)).toBe(5);
+    await script(`document.querySelector('[data-domain="b.test"]').focus()`);
+    // Every down after the first, without an up, is a key repeat
+    let hold = ext.driver.actions();
+    for (let i = 0; i < 8; i++) {
+      hold = hold.keyDown(Key.ENTER).pause(100);
+    }
+    await hold.keyUp(Key.ENTER).perform();
+    expect(await script(`return [...document.querySelectorAll('#domainList li')].map(item => item.textContent)`))
+      .toEqual(['a.test', 'c.test', 'd.test', 'e.test']);
+  });
+
   it('popup: shows the profile selector only when there is more than one profile', async () => {
     await ext.seed({ default: { name: 'Default', domains: [] } }, 'default');
     await ext.openExtensionPage('/popup.html');
     await expect.poll(() => script(`return document.getElementById('profileSelectorContainer').hidden`)).toBe(true);
-    expect(await text('domainList')).toContain('No blocked domains yet');
+    expect(await text('domainList')).toContain('No sites blocked yet');
     await ext.seed(PROFILES, 'default');
     await ext.openExtensionPage('/popup.html');
     await expect.poll(() => script(`return document.getElementById('profileSelectorContainer').hidden`)).toBe(false);

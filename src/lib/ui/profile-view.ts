@@ -27,6 +27,18 @@ export interface ProfileViewState {
   activeProfileId: string
 }
 
+const SVG = "http://www.w3.org/2000/svg"
+
+function crossIcon(): SVGElement {
+  const icon = document.createElementNS(SVG, "svg")
+  icon.setAttribute("viewBox", "0 0 24 24")
+  icon.setAttribute("aria-hidden", "true")
+  const path = document.createElementNS(SVG, "path")
+  path.setAttribute("d", "M6 6l12 12M18 6L6 18")
+  icon.append(path)
+  return icon
+}
+
 export function createProfileView(
   elements: ProfileViewElements,
   options: { hideSelectorWhenSingle?: boolean; onRender?: (state: ProfileViewState) => void } = {},
@@ -50,11 +62,17 @@ export function createProfileView(
 
   function renderDomains() {
     const domains = state.profiles[state.activeProfileId]?.domains ?? []
+    const removeButtons = () => [...domainList.querySelectorAll<HTMLElement>(".remove-btn")]
+    // Rebuilding the list drops keyboard focus; put it back on the button in the same place
+    const focused = removeButtons().findIndex(button => button === document.activeElement)
     if (domains.length === 0) {
       const empty = document.createElement("li")
       empty.className = "empty-state"
-      empty.textContent = "No blocked domains yet"
+      empty.textContent = "No sites blocked yet"
       domainList.replaceChildren(empty)
+      if (focused >= 0) {
+        domainInput.focus()
+      }
       return
     }
     domainList.replaceChildren(...domains.map(domain => {
@@ -65,13 +83,16 @@ export function createProfileView(
       const remove = document.createElement("button")
       remove.type = "button"
       remove.className = "remove-btn"
-      remove.textContent = "-"
+      remove.append(crossIcon())
       remove.dataset.domain = domain
       remove.setAttribute("aria-label", `Remove ${domain}`)
 
       item.append(name, remove)
       return item
     }))
+    if (focused >= 0) {
+      removeButtons()[Math.min(focused, domains.length - 1)]?.focus()
+    }
   }
 
   async function refresh() {
@@ -107,15 +128,21 @@ export function createProfileView(
   })
 
   domainList.addEventListener("click", async (event) => {
-    const target = event.target
-    if (target instanceof HTMLElement && target.classList.contains("remove-btn") && target.dataset.domain) {
+    const button = event.target instanceof Element ? event.target.closest<HTMLElement>(".remove-btn") : null
+    if (button?.dataset.domain) {
       try {
-        await removeDomain(state.activeProfileId, target.dataset.domain)
+        await removeDomain(state.activeProfileId, button.dataset.domain)
         await refresh()
-        domainInput.focus()
       } catch (error) {
         console.error("Error removing domain:", error)
       }
+    }
+  })
+
+  // Focus moves on to the next remove button, so holding Enter would empty the whole list
+  domainList.addEventListener("keydown", (event) => {
+    if (event.repeat && event.key === "Enter") {
+      event.preventDefault()
     }
   })
 
