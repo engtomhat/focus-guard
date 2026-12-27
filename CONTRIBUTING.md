@@ -10,7 +10,7 @@ New permissions also need a good reason: in Chrome, an update that adds a permis
 
 ## Setup
 
-Node.js 22 or newer (CI uses the version in `.nvmrc`).
+Node.js 24, the version in `.nvmrc` that CI also uses. The Firefox tests need at least 22.19.
 
 ```bash
 npm install
