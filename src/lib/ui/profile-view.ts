@@ -139,6 +139,13 @@ export function createProfileView(
     }
   })
 
+  // Focus moves on to the next remove button, so holding Enter would empty the whole list
+  domainList.addEventListener("keydown", (event) => {
+    if (event.repeat && event.key === "Enter") {
+      event.preventDefault()
+    }
+  })
+
   selector.addEventListener("change", async () => {
     await setActiveProfileId(selector.value)
     await refresh()

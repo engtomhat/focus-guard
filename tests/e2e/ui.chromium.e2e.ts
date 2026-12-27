@@ -196,6 +196,21 @@ describe('Chromium UI', () => {
     await popup.close();
   });
 
+  it('popup: holding Enter on a remove button removes only that site', async () => {
+    await ext.seed({ default: { name: 'Default', domains: ['a.test', 'b.test', 'c.test', 'd.test', 'e.test'] } }, 'default');
+    const popup = await ext.context.newPage();
+    await popup.goto(`${ext.origin}/popup.html`);
+    await popup.focus('[data-domain="b.test"]');
+    // Every down after the first, without an up, is a key repeat
+    for (let i = 0; i < 8; i++) {
+      await popup.keyboard.down('Enter');
+      await popup.waitForTimeout(100);
+    }
+    await popup.keyboard.up('Enter');
+    expect(await popup.$$eval('#domainList li', items => items.map(item => item.textContent))).toEqual(['a.test', 'c.test', 'd.test', 'e.test']);
+    await popup.close();
+  });
+
   it('popup: shows the profile selector only when there is more than one profile', async () => {
     const popup = await ext.context.newPage();
     await popup.goto(`${ext.origin}/popup.html`);
