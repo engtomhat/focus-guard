@@ -1,0 +1,165 @@
+name: Publish to stores
+run-name: ${{ inputs.dry_run && 'Check store access' || 'Publish to stores' }} (${{ inputs.tag }})
+
+# Sends a GitHub Release's zips to the Chrome Web Store and Firefox Add-ons for review.
+# The Release workflow starts it after a release. Setup and usage: RELEASING.md
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to publish, for example v3.1.0
+        required: true
+        type: string
+      dry_run:
+        description: Only check the files, texts and store logins; send nothing
+        type: boolean
+        default: true
+
+permissions: {}
+
+env:
+  TAG: ${{ inputs.tag }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  # Needs no approval and has no store logins. Its summary is what to read before approving.
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # main, not the tag: a store text can then still be corrected after the release
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check the store texts
+        run: node --experimental-strip-types scripts/store-texts.ts "${TAG#v}" amo-metadata.json
+
+      - name: Download the release's zips and check their version
+        run: |
+          gh release download "$TAG" --dir release-zips \
+            --pattern '*-chrome.zip' --pattern '*-firefox.zip' --pattern '*-sources.zip'
+          for browser in chrome firefox; do
+            version="$(unzip -p "release-zips/focus-guard-${TAG#v}-$browser.zip" manifest.json | jq -r .version)"
+            if [ "$version" != "${TAG#v}" ]; then
+              echo "::error::The $browser zip of $TAG has version $version"
+              exit 1
+            fi
+          done
+          test -f "release-zips/focus-guard-${TAG#v}-sources.zip"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: store-files
+          path: |
+            release-zips/*.zip
+            amo-metadata.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Write what to check before approving
+        run: |
+          previous="$(git describe --tags --abbrev=0 --match 'v*' "$TAG^")"
+          {
+            echo "## Before approving Chrome"
+            if git diff --quiet "$previous" HEAD -- store/chrome; then
+              echo "The Chrome description has not changed since $previous: nothing to paste."
+            else
+              echo "The Chrome description changed since $previous. Paste it into the"
+              echo "[dashboard](https://chrome.google.com/webstore/devconsole) (Store listing → Description),"
+              echo "click **Save draft**, then approve. The dashboard locks the listing during review."
+              echo
+              echo '````text'
+              cat store/chrome/description.txt
+              echo '````'
+            fi
+            echo
+            echo "## Sent to Firefox Add-ons"
+            echo '````json'
+            cat amo-metadata.json
+            echo '````'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # One job per store, so that one can be approved or re-run without the other
+  chrome:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: chrome-web-store
+    permissions:
+      contents: read
+      id-token: write # signs in to Google without a stored key
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # No install scripts: nothing here needs them
+      - run: npm ci --ignore-scripts
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: store-files
+
+      - name: Sign in to Google
+        id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GOOGLE_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          access_token_lifetime: 600s
+          create_credentials_file: false
+
+      - name: Submit to the Chrome Web Store
+        run: npx --no-install publish-extension --chrome-zip "release-zips/focus-guard-${TAG#v}-chrome.zip"
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHROME_API_VERSION: v2
+          CHROME_EXTENSION_ID: ppioeifofhgpmcbdpehndajepecngmgp
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+
+  firefox:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: firefox-add-ons
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm ci --ignore-scripts
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: store-files
+
+      - name: Submit to Firefox Add-ons
+        run: |
+          npx --no-install publish-extension \
+            --firefox-zip "release-zips/focus-guard-${TAG#v}-firefox.zip" \
+            --firefox-sources-zip "release-zips/focus-guard-${TAG#v}-sources.zip" \
+            --firefox-amo-metadata-file amo-metadata.json
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          FIREFOX_EXTENSION_ID: focusguard@example.com
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}

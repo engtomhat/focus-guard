@@ -54,3 +54,18 @@ jobs:
         run: gh release upload "${{ needs.release-please.outputs.tag_name }}" .output/*.zip --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # Hands the release to the "Publish to stores" workflow, which waits for approval.
+  # Off until the stores are set up (RELEASING.md): without the environments' approval
+  # rule, nothing would hold it back
+  publish:
+    needs: [release-please, build]
+    if: vars.STORE_PUBLISHING == 'on'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main -f "tag=$TAG" -f dry_run=false
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+          GH_TOKEN: ${{ github.token }}

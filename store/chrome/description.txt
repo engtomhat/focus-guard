@@ -1,0 +1,32 @@
+🛡️ Focus Guard – block distracting websites and protect your focus
+
+Add the sites that pull you away from your work – social media, news, video – and Focus Guard replaces them with a calm reminder page whenever you try to open them.
+
+✅ Block distractions – Add reddit.com and Focus Guard blocks the site and all its subdomains, including through short links and redirects.
+✅ Instant – Blocking a site also blocks tabs that are already open on it.
+✅ Profiles – Keep separate lists for Work, Study or Evening, and switch right from the popup. Each device keeps its own active profile.
+✅ Your reminder – Show your own picture on the blocked page, or keep the default.
+✅ Backup – Export your profiles to a file and import them in another browser.
+✅ Comfortable – Dark mode that follows your system, and settings you can use with the keyboard.
+
+✨ New in 3.1
+• A new look for the popup, settings and blocked page
+• The active profile is easy to spot everywhere
+• Long addresses no longer hide the remove button
+• A sharper default picture
+• Now also available for Firefox on Android
+
+🔒 Private by design
+• No accounts, no servers, no tracking, no ads.
+• Focus Guard makes no network requests at all. This is enforced by its security policy and checked by automated tests.
+• Your blocked sites stay in your browser. If you use browser sync, your browser keeps them in sync across your devices through your own Google or Mozilla account. The developer never sees them.
+• Privacy policy: https://github.com/engtomhat/focus-guard/blob/main/PRIVACY.md
+
+About the permissions
+• "Storage" saves your blocked sites and settings.
+• "Access browser activity during navigation" (Chrome calls it "Read your browsing history") lets Focus Guard see which site a tab is opening, so it can check it against your list. Nothing is recorded or sent anywhere.
+
+Free and open source (GPL-3.0): https://github.com/engtomhat/focus-guard
+Works in Chrome and other Chromium browsers, and in Firefox on desktop and Android.
+
+Enjoying Focus Guard? You can support it at https://www.buymeacoffee.com/tomhat ☕

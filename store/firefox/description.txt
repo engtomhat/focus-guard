@@ -1,0 +1,33 @@
+🛡 Focus Guard blocks the websites that distract you and shows a calm reminder page instead. Add a site and it's blocked right away, even in tabs that are already open. It works on desktop and Android, and is private: no account, no ads, no tracking.
+
+✅ What it does
+• Blocks a site and all its subdomains, including through short links and redirects
+• Keeps separate profiles, for example Work, Study or Evening, and lets you switch right from the popup. Each device keeps its own active profile
+• Shows your own picture on the blocked page, or the default one
+• Exports your profiles to a file, so you can import them in another browser
+• Follows your system's dark mode, and the settings work with the keyboard
+
+▶️ How to use it
+1. Open Focus Guard from the toolbar, or from the browser menu on Android
+2. Type a site, for example reddit.com, and tap +
+3. Open "Settings and profiles" to add profiles, choose a picture or make a backup
+
+✨ New in 3.1
+• Works in Firefox for Android
+• A new look for the popup, settings and blocked page
+• The active profile is easy to spot everywhere
+• Long addresses no longer hide the remove button
+• A sharper default picture
+
+🔒 Private by design
+• Focus Guard makes no network requests at all. This is enforced by its security policy and checked by automated tests
+• Your blocked sites stay in your browser. If you use Firefox Sync, Firefox copies them to your other devices through your own Mozilla account. The developer never sees them
+• Privacy policy: https://github.com/engtomhat/focus-guard/blob/main/PRIVACY.md
+
+About the permission
+"Access browser activity during navigation" lets Focus Guard see which site a tab is opening, so it can check it against your list. Nothing is recorded or sent anywhere.
+
+Free and open source (GPL-3.0): https://github.com/engtomhat/focus-guard
+Also available for Chrome and other Chromium browsers.
+
+Enjoying Focus Guard? You can support it at https://www.buymeacoffee.com/tomhat ☕
